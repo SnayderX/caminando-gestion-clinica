@@ -9,7 +9,7 @@ historia clínica, atención, recetas, inventario, ventas y caja.
 > código: no incluye el logo de la clínica, datos de pacientes, notas internas
 > ni configuración de producción.
 
-![Inicio · panel del turno](capturas/Inicio%20·%20panel%20del%20turno.png)
+![Agenda del día por especialista](capturas/agenda.jpg)
 
 ## Qué resuelve
 
@@ -33,11 +33,17 @@ historia clínica, atención, recetas, inventario, ventas y caja.
 
 ## Capturas
 
-| Agenda del día | Nueva cita |
-|---|---|
-| ![Agenda](capturas/Agenda%20del%20día.png) | ![Nueva cita](capturas/Nueva%20cita.png) |
-| **Pacientes** | **Ficha e historia clínica** |
-| ![Pacientes](capturas/Pacientes.png) | ![Historia clínica](capturas/Ficha%20e%20historia%20clínica.png) |
+Pantallas del sistema en producción. Los nombres de pacientes y personal están
+difuminados.
+
+**Agenda del día**: una columna por especialista, estados de cada cita, resumen
+del día y avisos de stock bajo mínimo.
+
+![Agenda](capturas/agenda.jpg)
+
+**Ingreso**
+
+![Ingreso](capturas/ingreso.jpg)
 
 ## Stack
 
