@@ -9,7 +9,7 @@ historia clínica, atención, recetas, inventario, ventas y caja.
 > código: no incluye el logo de la clínica, datos de pacientes, notas internas
 > ni configuración de producción.
 
-![Agenda del día por especialista](capturas/agenda.jpg)
+![Inicio · panel del día](capturas/inicio.jpg)
 
 ## Qué resuelve
 
@@ -40,6 +40,10 @@ difuminados.
 del día y avisos de stock bajo mínimo.
 
 ![Agenda](capturas/agenda.jpg)
+
+**Inicio**: resumen del día, citas de la semana y accesos rápidos.
+
+![Inicio](capturas/inicio.jpg)
 
 **Ingreso**
 
