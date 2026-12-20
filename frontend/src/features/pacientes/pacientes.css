@@ -1,0 +1,838 @@
+/* Pacientes. Reutiliza las primitivas de ui.css: aqui solo va lo propio del
+   listado, el formulario y el detalle. */
+
+.pacientes {
+  width: 100%;
+}
+
+/* Barra de busqueda y accion principal */
+.pacientes__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.pacientes__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.pacientes__busqueda {
+  display: flex;
+  flex: 1;
+  min-width: 320px;
+  max-width: 560px;
+}
+
+.pacientes__busqueda .buscador {
+  flex: 1;
+  min-width: 0;
+}
+
+.pacientes__recuento {
+  margin-left: auto;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-sm);
+}
+
+.pacientes__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+}
+
+.pacientes__volver:hover {
+  color: var(--color-primario);
+}
+
+.pacientes__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+}
+
+/* Resultados: la tabla en si usa .listado y .tabla de ui.css. */
+.pacientes__codigo {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  color: var(--color-primario-fuerte);
+  white-space: nowrap;
+}
+
+/* Paginacion */
+.pacientes__paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  width: 100%;
+}
+
+.pacientes__paso,
+.pacientes__pagina {
+  display: grid;
+  place-items: center;
+  min-width: var(--alto-control);
+  height: var(--alto-control);
+  padding: 0 var(--espacio-3);
+  border: 1px solid transparent;
+  border-radius: var(--radio-md);
+  background: none;
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.pacientes__paso {
+  border-color: var(--color-borde-fuerte);
+  background-color: var(--color-superficie);
+}
+
+.pacientes__paso:hover:not(:disabled),
+.pacientes__pagina:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.pacientes__paso:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pacientes__pagina--actual {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.pacientes__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.pacientes__grupo {
+  padding: 0;
+  border: none;
+}
+
+.pacientes__leyenda {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: 0;
+  margin-bottom: var(--espacio-3);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.pacientes__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.pacientes__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.pacientes__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+/* Datos que no se editan */
+.pacientes__fijos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}
+
+/* Detalle */
+.pacientes__detalle {
+  width: 100%;
+}
+
+.pacientes__lista-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-4);
+}
+
+.pacientes__dato dt {
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pacientes__dato dd {
+  margin-top: var(--espacio-1);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------------
+   Ficha del paciente (rediseño de mockup): encabezado, pestañas y tarjetas.
+   --------------------------------------------------------------------------- */
+
+/* Cabecera de perfil: banda de color arriba y el avatar grande montado
+   sobre su borde, con los datos de contacto en chips con icono. */
+.perfil {
+  width: 100%;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+  overflow: hidden;
+}
+
+.perfil__banda {
+  height: 76px;
+  background:
+    radial-gradient(circle at 85% -40%, var(--color-sobre-primario-trazo) 0 90px, transparent 91px),
+    linear-gradient(120deg, var(--color-marca) 0%, var(--color-marca-fuerte) 50%, var(--color-nav) 100%);
+}
+
+.perfil__cuerpo {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--espacio-4);
+  padding: 0 var(--espacio-5) var(--espacio-5);
+}
+
+.perfil .perfil__avatar {
+  width: 92px;
+  height: 92px;
+  margin-top: -46px;
+  border: 4px solid var(--color-superficie);
+  box-shadow: var(--sombra-md);
+  font-size: var(--texto-2xl);
+}
+
+.perfil .pacientes__ficha-titulo {
+  padding-top: var(--espacio-3);
+}
+
+.perfil .pagina__acciones {
+  padding-top: var(--espacio-3);
+}
+
+.perfil__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin: var(--espacio-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil__dato {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 34px;
+  padding: 2px var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.perfil__dato > svg {
+  flex: none;
+  color: var(--color-primario);
+}
+
+/* Citas del paciente en linea de tiempo: un riel vertical con un punto del
+   color del estado y la tarjeta al lado. */
+.pacientes__citas {
+  width: 100%;
+}
+
+.linea-tiempo {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linea-tiempo::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--color-borde);
+}
+
+.linea-tiempo__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: var(--espacio-4);
+  animation: indicador-aparecer 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.linea-tiempo__punto {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin-top: 14px;
+  border: 3px solid var(--color-superficie);
+  border-radius: 50%;
+  background-color: var(--color-borde-fuerte);
+  box-shadow: 0 0 0 1px var(--color-borde-fuerte);
+}
+
+.linea-tiempo__item--pendiente .linea-tiempo__punto {
+  background-color: var(--color-primario);
+  box-shadow: 0 0 0 1px var(--color-primario);
+}
+
+.linea-tiempo__item--atendido .linea-tiempo__punto {
+  background-color: var(--color-exito);
+  box-shadow: 0 0 0 1px var(--color-exito);
+}
+
+.linea-tiempo__item--no_asistio .linea-tiempo__punto {
+  background-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+.linea-tiempo__tarjeta {
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.linea-tiempo__tarjeta:hover {
+  border-color: var(--color-primario);
+  box-shadow: var(--sombra-sm);
+}
+
+.linea-tiempo__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.linea-tiempo__fecha {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.linea-tiempo__fecha:hover {
+  color: var(--color-primario);
+  text-decoration: underline;
+}
+
+.linea-tiempo__detalle {
+  margin-top: 2px;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.linea-tiempo__separador {
+  margin: 0 var(--espacio-2);
+  color: var(--color-borde-fuerte);
+}
+
+.pacientes__ficha-titulo {
+  flex: 1;
+  min-width: 0;
+}
+
+.pacientes__ficha-nombre-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  flex-wrap: wrap;
+}
+
+
+/* Marca de paciente problematico (reunion del 2026-09-04): aviso a lo ancho
+   bajo la cabecera, con el boton de Administracion a la derecha. */
+.pacientes__problematico {
+  width: 100%;
+  align-items: center;
+}
+
+.pacientes__problematico-cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.pacientes__marcar {
+  width: 100%;
+}
+
+.pacientes__marcar-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: 100%;
+}
+
+.pacientes__pestanas {
+  width: 100%;
+  margin-top: var(--espacio-2);
+}
+
+.pacientes__ficha-principal {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+}
+
+/* Fila del titulo de una tarjeta, con una accion u otro dato a la derecha
+   (recuento, boton). Igual de generico dentro de la ficha que
+   .citas__panel-titulo en la Agenda, pero sin el icono. */
+.pacientes__tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.pacientes__sedes-atendio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-3);
+}
+
+@media (max-width: 600px) {
+  .pacientes__busqueda {
+    min-width: 100%;
+    max-width: none;
+  }
+
+  .pacientes__recuento {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Pestaña «Paquetes y recordatorios» (ADR-125): dos tarjetas apiladas. */
+.pacientes__cobranza {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+}
+
+/* Historial del sistema anterior (ADR-129): solo lectura, por años. */
+.anterior {
+  width: 100%;
+}
+
+.anterior__resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+}
+
+.anterior__resumen > div {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}
+
+.anterior__resumen dt {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.anterior__resumen dd {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.anterior__anio {
+  margin-top: var(--espacio-5);
+}
+
+.anterior__anio-titulo {
+  position: sticky;
+  top: 0;
+  padding-block: var(--espacio-2);
+  border-bottom: 1px solid var(--color-borde);
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  letter-spacing: 0.06em;
+}
+
+.anterior__visitas {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.anterior__visita {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-4) 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.anterior__visita:last-child {
+  border-bottom: 0;
+}
+
+.anterior__visita-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.anterior__visita-fecha {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.anterior__visita-hora,
+.anterior__visita-detalle {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  font-weight: 400;
+}
+
+.anterior__visita-texto {
+  font-size: var(--texto-sm);
+}
+
+.anterior__visita-nota {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-left: 3px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.anterior__servicios {
+  width: 100%;
+  max-width: 560px;
+  margin-top: var(--espacio-1);
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.anterior__servicios td,
+.anterior__servicios th {
+  padding: var(--espacio-1) 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.anterior__servicios tfoot th,
+.anterior__servicios tfoot td {
+  border-top: 1px solid var(--color-borde);
+  font-weight: 600;
+}
+
+.anterior__cantidad {
+  color: var(--color-texto-suave);
+  white-space: nowrap;
+}
+
+.anterior__importe {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.anterior__servicios td.anterior__importe {
+  text-align: right;
+}
+
+/* Paciente nuevo (decision del 2026-12-08): aviso bajo el encabezado de la ficha. */
+.pacientes__aviso-nuevo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-nuevo);
+  border-left-width: 4px;
+  border-radius: var(--radio-md);
+  background-color: var(--color-nuevo-suave);
+  color: var(--color-nuevo-texto);
+  font-size: var(--texto-sm);
+  animation: aparecer-nuevo 360ms ease-out;
+}
+
+.pacientes__aviso-nuevo-icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-nuevo);
+  color: var(--color-sobre-nuevo);
+}
+
+@keyframes aparecer-nuevo {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pacientes__aviso-nuevo {
+    animation: none;
+  }
+}
+
+/* Pestaña «Datos personales»: cabecera con el avance de la ficha y tres
+   grupos (identidad, contacto, en la clinica) con atajos para copiar. */
+.datos-personales {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: 100%;
+}
+
+.datos-personales__cabecera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-5);
+}
+
+.datos-personales__resumen {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.datos-personales__resumen .campo__ayuda {
+  margin-top: var(--espacio-1);
+}
+
+.datos-personales__avance {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.datos-personales__avance-cifra {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+}
+
+.datos-personales__avance-tramos {
+  display: flex;
+  gap: 3px;
+}
+
+.datos-personales__tramo {
+  width: 16px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--color-borde);
+}
+
+.datos-personales__tramo--lleno {
+  background-color: var(--color-primario);
+}
+
+.datos-personales__avance-tramos--completa .datos-personales__tramo--lleno {
+  background-color: var(--color-exito);
+}
+
+.datos-personales__grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--espacio-4);
+  align-items: start;
+}
+
+.datos-personales__grupo {
+  animation: pagina-aparecer var(--transicion-suave) both;
+}
+
+.datos-personales__grupo:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.datos-personales__grupo:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.datos-personales__grupo-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-2);
+  font-size: var(--texto-base);
+}
+
+.datos-personales__grupo-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+}
+
+.datos-personales__lista {
+  margin: 0;
+}
+
+.datos-personales__fila {
+  display: grid;
+  grid-template-columns: minmax(110px, 40%) 1fr;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 48px;
+  padding: var(--espacio-2) 0;
+  border-top: 1px solid var(--color-borde);
+}
+
+.datos-personales__fila:first-child {
+  border-top: 0;
+}
+
+.datos-personales__fila dt {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-sm);
+}
+
+.datos-personales__fila dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.datos-personales__valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--espacio-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.datos-personales__detalle {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-sm);
+  font-weight: 400;
+}
+
+.datos-personales__falta {
+  color: var(--color-texto-tenue);
+  font-weight: 400;
+}
+
+.datos-personales__atajos {
+  display: inline-flex;
+  flex: none;
+  gap: var(--espacio-2);
+}
+
+.datos-personales__enlace {
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+.datos-personales__enlace:hover {
+  text-decoration: underline;
+}
+
+/* Archivo del sistema anterior (decision del 2026-12-12): el codigo de las
+   carpetas de antes, destacado en la ficha y bajo el de Caminando en el
+   listado. */
+.pacientes__archivo-anterior {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin-top: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid var(--color-primario-suave-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.pacientes__archivo-anterior-etiqueta {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.pacientes__archivo-anterior-codigo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xl);
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.pacientes__archivo-anterior-sede {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+}
+
+.pacientes__archivo-anterior-lista {
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}

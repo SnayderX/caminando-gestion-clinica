@@ -1,0 +1,123 @@
+/* Reportes (RF-19, RF-20; ADR-116): cinco reportes con filtro por fecha y
+   sede, indicadores, un grafico de barras propio y tablas con totales.
+   Reutiliza las primitivas de ui.css. */
+
+.reportes {
+  width: 100%;
+}
+
+.reportes__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  margin-top: var(--espacio-4);
+}
+
+.reportes__herramientas .selector {
+  min-width: 180px;
+}
+
+.reportes__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.reportes__fecha label {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.reportes__fecha input {
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.reportes__atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.reportes__vacio {
+  margin: var(--espacio-6) 0;
+  color: var(--color-texto-suave);
+}
+
+.reportes__indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--espacio-4);
+  width: 100%;
+  margin-top: var(--espacio-5);
+}
+
+.reportes__descargas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-5);
+}
+
+.reportes .tabla td.reportes__cifra,
+.reportes .tabla th.reportes__cifra {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reportes__pie-tabla td {
+  font-weight: 600;
+  border-top: 2px solid var(--color-borde);
+}
+
+.reportes__secciones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-5);
+  width: 100%;
+  margin-top: var(--espacio-5);
+}
+
+/* Grafico de barras (ADR-116): SVG propio, sin libreria (ADR-063, ADR-092). */
+
+.grafico {
+  display: block;
+  height: 160px;
+  width: auto;
+  max-width: 100%;
+}
+
+.grafico__barra {
+  fill: var(--color-primario);
+}
+
+.grafico__barra:hover {
+  fill: var(--color-primario-fuerte);
+}
+
+.grafico__eje {
+  fill: var(--color-texto-tenue);
+  font-family: var(--fuente-texto);
+  font-size: 9px;
+}
+
+@media (max-width: 700px) {
+  .reportes__indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* En un celular chico dos cifras por fila no caben con su icono. */
+@media (max-width: 400px) {
+  .reportes__indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,29 @@
+/* Cuenta propia: cambio de contraseña (ADR-113). Un formulario estrecho:
+   tres campos de contraseña no necesitan el ancho de la pantalla. */
+
+.cuenta__volver {
+  display: inline-block;
+  margin-bottom: var(--espacio-3);
+  font-size: var(--texto-sm);
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+.cuenta__volver:hover {
+  text-decoration: underline;
+}
+
+.cuenta__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: 100%;
+  max-width: 480px;
+}
+
+.cuenta__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}

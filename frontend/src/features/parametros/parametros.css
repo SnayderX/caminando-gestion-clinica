@@ -1,0 +1,54 @@
+/* Parámetros. Reutiliza las primitivas de ui.css: aquí solo va lo propio
+   del formulario y de la regla legible. */
+
+.parametros {
+  width: 100%;
+}
+
+.parametros__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+.parametros__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+  max-width: 720px;
+}
+
+.parametros__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--espacio-4);
+}
+
+/* La regla en una frase: es lo que Administración quiere comprobar antes de guardar. */
+.parametros__regla {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-left: 4px solid var(--color-primario);
+  border-radius: var(--radio-md);
+  background: var(--color-primario-suave);
+  color: var(--color-texto);
+}
+
+.parametros__meta {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.parametros__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+.parametros__guardado {
+  font-size: var(--texto-sm);
+  color: var(--color-exito-texto);
+}

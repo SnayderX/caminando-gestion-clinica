@@ -1,0 +1,42 @@
+/**
+ * Las pantallas de la aplicacion, cada una en su propio archivo que se descarga
+ * al abrirla por primera vez (el login y la estructura van en el paquete
+ * inicial). precarga.js adelanta las que abre cualquier rol.
+ */
+import perezosa from './perezosa.js'
+
+export const PaginaAgenda = perezosa(() => import('../features/citas/PaginaAgenda.jsx'))
+export const PaginaDetalleCita = perezosa(() => import('../features/citas/PaginaDetalleCita.jsx'))
+export const PaginaNuevaCita = perezosa(() => import('../features/citas/PaginaNuevaCita.jsx'))
+export const PaginaReprogramarCita = perezosa(() => import('../features/citas/PaginaReprogramarCita.jsx'))
+export const PaginaCambiarContrasena = perezosa(() => import('../features/auth/PaginaCambiarContrasena.jsx'))
+export const PaginaDetalleEspecialista = perezosa(() => import('../features/especialistas/PaginaDetalleEspecialista.jsx'))
+export const PaginaEditarEspecialista = perezosa(() => import('../features/especialistas/PaginaEditarEspecialista.jsx'))
+export const PaginaEspecialistas = perezosa(() => import('../features/especialistas/PaginaEspecialistas.jsx'))
+export const PaginaRegistrarEspecialista = perezosa(() => import('../features/especialistas/PaginaRegistrarEspecialista.jsx'))
+export const PaginaInicio = perezosa(() => import('../features/inicio/PaginaInicio.jsx'))
+export const PaginaInventario = perezosa(() => import('../features/inventario/PaginaInventario.jsx'))
+export const PaginaParametros = perezosa(() => import('../features/parametros/PaginaParametros.jsx'))
+export const PaginaDetallePaciente = perezosa(() => import('../features/pacientes/PaginaDetallePaciente.jsx'))
+export const PaginaEditarPaciente = perezosa(() => import('../features/pacientes/PaginaEditarPaciente.jsx'))
+export const PaginaPacientes = perezosa(() => import('../features/pacientes/PaginaPacientes.jsx'))
+export const PaginaRegistrarPaciente = perezosa(() => import('../features/pacientes/PaginaRegistrarPaciente.jsx'))
+export const PaginaEditarProducto = perezosa(() => import('../features/productos/PaginaEditarProducto.jsx'))
+export const PaginaProductos = perezosa(() => import('../features/productos/PaginaProductos.jsx'))
+export const PaginaRegistrarProducto = perezosa(() => import('../features/productos/PaginaRegistrarProducto.jsx'))
+export const PaginaEditarProcedimiento = perezosa(() => import('../features/procedimientos/PaginaEditarProcedimiento.jsx'))
+export const PaginaPaquetes = perezosa(() => import('../features/paquetes/PaginaPaquetes.jsx'))
+export const PaginaProcedimientos = perezosa(() => import('../features/procedimientos/PaginaProcedimientos.jsx'))
+export const PaginaRegistrarProcedimiento = perezosa(() => import('../features/procedimientos/PaginaRegistrarProcedimiento.jsx'))
+export const PaginaDetalleUsuario = perezosa(() => import('../features/usuarios/PaginaDetalleUsuario.jsx'))
+export const PaginaEditarUsuario = perezosa(() => import('../features/usuarios/PaginaEditarUsuario.jsx'))
+export const PaginaRegistrarUsuario = perezosa(() => import('../features/usuarios/PaginaRegistrarUsuario.jsx'))
+export const PaginaUsuarios = perezosa(() => import('../features/usuarios/PaginaUsuarios.jsx'))
+export const PaginaDetalleVenta = perezosa(() => import('../features/ventas/PaginaDetalleVenta.jsx'))
+export const PaginaVentas = perezosa(() => import('../features/ventas/PaginaVentas.jsx'))
+export const PaginaAuditoria = perezosa(() => import('../features/auditoria/PaginaAuditoria.jsx'))
+export const PaginaCaja = perezosa(() => import('../features/caja/PaginaCaja.jsx'))
+export const PaginaReportes = perezosa(() => import('../features/reportes/PaginaReportes.jsx'))
+export const PaginaEditarSede = perezosa(() => import('../features/sedes/PaginaEditarSede.jsx'))
+export const PaginaRegistrarSede = perezosa(() => import('../features/sedes/PaginaRegistrarSede.jsx'))
+export const PaginaSedes = perezosa(() => import('../features/sedes/PaginaSedes.jsx'))

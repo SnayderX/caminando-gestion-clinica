@@ -1,0 +1,74 @@
+/* Sedes. Reutiliza las primitivas de ui.css: aqui solo va lo propio del
+   listado, el formulario y sus pies. */
+
+.sedes {
+  width: 100%;
+}
+
+.sedes__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.sedes__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+}
+
+.sedes__volver:hover {
+  color: var(--color-primario);
+}
+
+.sedes__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+/* El codigo de la sede en el listado: es la etiqueta del codigo de paciente,
+   asi que se lee como un dato fijo, no como algo que se pulsa. */
+.sedes__codigo {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Formulario */
+.sedes__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.sedes__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.sedes__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.sedes__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+/* En la edicion, activar/desactivar va a la izquierda del pie, separado de
+   guardar/cancelar: es otra accion, no parte del formulario. */
+.sedes__pie-formulario--con-estado {
+  justify-content: space-between;
+}

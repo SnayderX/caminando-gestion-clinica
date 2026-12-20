@@ -1,0 +1,30 @@
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.marca__simbolo {
+  flex: none;
+  border-radius: 50%;
+}
+
+.marca__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marca__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.marca__subtitulo {
+  font-size: var(--texto-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}

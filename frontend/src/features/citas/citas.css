@@ -1,0 +1,3523 @@
+/* Citas. Reutiliza las primitivas de ui.css: aqui solo va lo propio de la
+   agenda, el formulario y el detalle. */
+
+.citas {
+  width: 100%;
+}
+
+.citas__volver {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+}
+
+.citas__volver:hover {
+  color: var(--color-primario);
+}
+
+.citas__vacio {
+  margin-top: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Filtros de la agenda */
+.citas__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3);
+  width: 100%;
+}
+
+.citas__filtros .campo {
+  min-width: 180px;
+}
+
+.citas__nueva {
+  margin-left: auto;
+}
+
+/* Resultados */
+.citas__resultados {
+  width: 100%;
+}
+
+.citas__tabla-envoltorio {
+  margin-top: var(--espacio-4);
+  overflow-x: auto;
+}
+
+.citas__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+  text-align: left;
+}
+
+.citas__tabla th,
+.citas__tabla td {
+  padding: var(--espacio-3);
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.citas__tabla thead th {
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.citas__tabla tbody tr:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.citas__tabla a {
+  color: var(--color-primario-fuerte);
+}
+
+.citas__paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Formularios */
+.citas__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.citas__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.citas__grupo {
+  padding: 0;
+  border: none;
+}
+
+.citas__leyenda {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: 0;
+  margin-bottom: var(--espacio-3);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.citas__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+}
+
+/* Total a cobrar del formulario de pago (ADR-114): a la izquierda del boton. */
+.citas__cobro-total {
+  margin: 0 auto 0 0;
+  align-self: center;
+  color: var(--color-texto-suave);
+}
+
+.citas__cobro-total strong {
+  color: var(--color-texto);
+  font-size: var(--texto-lg);
+}
+
+.citas__observacion {
+  width: 100%;
+  min-height: 88px;
+  padding: var(--espacio-3);
+  resize: vertical;
+}
+
+/* Buscador de paciente */
+.citas__buscador-paciente {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.citas__buscador-fila {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.citas__buscador-fila .campo__control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.citas__resultados-paciente {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}
+
+.citas__resultados-paciente button {
+  width: 100%;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: none;
+  border-radius: var(--radio-md);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.citas__resultados-paciente button:hover {
+  background-color: var(--color-superficie);
+}
+
+.citas__paciente-elegido {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario-suave);
+}
+
+.citas__paciente-elegido-datos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.citas__paciente-elegido-codigo {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.citas__paciente-elegido-check {
+  flex: none;
+  color: var(--color-primario);
+}
+
+/* Detalle y acciones */
+.citas__acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.citas__accion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding-top: var(--espacio-3);
+  border-top: 1px solid var(--color-borde);
+}
+
+.citas__accion:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Agenda del dia (ADR-092)
+   --------------------------------------------------------------------------- */
+
+.citas__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.citas__controles {
+  /* La animacion de entrada de `.pagina > *` hace de cada bloque su propia
+     capa: sin esto, la rejilla (que va despues) tapa el desplegable de
+     especialidades. */
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.citas__navegador {
+  display: flex;
+  align-items: center;
+}
+
+/* Anterior · Hoy · Siguiente forman un solo control segmentado: comparten
+   borde y solo redondean los extremos. */
+.citas__paso,
+.citas__hoy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--alto-control);
+  height: var(--alto-control);
+  padding: 0 var(--espacio-4);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 0;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    border-color var(--transicion);
+}
+
+.citas__paso + .citas__hoy,
+.citas__hoy + .citas__paso {
+  margin-left: -1px;
+}
+
+.citas__paso:first-child {
+  border-radius: var(--radio-md) 0 0 var(--radio-md);
+}
+
+.citas__hoy + .citas__paso {
+  border-radius: 0 var(--radio-md) var(--radio-md) 0;
+}
+
+.citas__paso:hover,
+.citas__hoy:hover {
+  z-index: 1;
+  border-color: var(--color-primario);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.citas__paso:focus-visible,
+.citas__hoy:focus-visible {
+  z-index: 2;
+}
+
+.citas__paso:active,
+.citas__hoy:active {
+  background-color: var(--color-primario-suave);
+}
+
+.citas__hoy:disabled {
+  color: var(--color-texto-tenue);
+  background-color: var(--color-superficie-suave);
+  cursor: default;
+}
+
+.citas__hoy:disabled:hover {
+  border-color: var(--color-borde-fuerte);
+  color: var(--color-texto-tenue);
+}
+
+/* Saltar a cualquier fecha sin ir flecha por flecha. */
+.citas__ir-fecha {
+  margin-left: var(--espacio-2);
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+}
+
+.citas__ir-fecha:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.citas__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-left: var(--espacio-4);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.citas__fecha-hoy {
+  font-size: var(--texto-xs);
+}
+
+.citas__auditoria {
+  margin-left: var(--espacio-3);
+}
+
+/* Especialidad y especialista, a la derecha del navegador de fecha. */
+.citas__filtros-agenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-left: auto;
+}
+
+/* Buscar un paciente del dia por su codigo de archivo (pedido del 2026-12-14). */
+.citas__buscar {
+  width: 16rem;
+}
+
+.citas__panel-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-primario);
+}
+
+.citas__panel-titulo .tarjeta__titulo {
+  color: var(--color-texto);
+}
+
+.citas__panel-dia .citas__total {
+  margin-left: auto;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.citas__conteo {
+  margin-top: var(--espacio-3);
+}
+
+.citas__conteo-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) 0;
+  border-top: 1px solid var(--color-borde);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.citas__conteo-fila:first-child {
+  border-top: none;
+}
+
+.citas__conteo-total {
+  margin-left: auto;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* El punto acompana a la etiqueta escrita; nunca la sustituye (RB-09). */
+.citas__punto {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-borde-fuerte);
+}
+
+/* Los puntos usan la paleta de la rejilla: el panel es su leyenda. */
+.citas__punto--pendiente {
+  background-color: var(--agenda-pendiente);
+}
+
+.citas__punto--atendido {
+  background-color: var(--agenda-atendido);
+}
+
+.citas__punto--no_asistio {
+  background-color: var(--agenda-no-asistio);
+}
+
+.citas__punto--cancelado {
+  background-color: var(--color-cancelado);
+}
+
+.citas__aviso-corte {
+  margin-top: var(--espacio-3);
+}
+
+/* Avisos agrupados por tipo. Cada grupo lleva su tono en la franja izquierda
+   y en el icono, una sola vez; los avisos son lineas cortas, no tarjetas. */
+.citas__aviso-grupo {
+  margin-top: var(--espacio-4);
+  padding-left: var(--espacio-3);
+  border-left: 3px solid var(--color-borde-fuerte);
+}
+
+.citas__aviso-grupo-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.citas__aviso-grupo-cuenta {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  text-align: center;
+}
+
+.citas__aviso-grupo--error {
+  border-left-color: var(--color-error);
+}
+
+.citas__aviso-grupo--error .citas__aviso-grupo-titulo {
+  color: var(--color-error-texto);
+}
+
+.citas__aviso-grupo--aviso {
+  border-left-color: var(--color-aviso);
+}
+
+.citas__aviso-grupo--aviso .citas__aviso-grupo-titulo {
+  color: var(--color-aviso);
+}
+
+.citas__aviso-grupo--neutro .citas__aviso-grupo-titulo {
+  color: var(--color-texto-suave);
+}
+
+/* El grupo rutinario lista solo nombres, en fila, para ocupar poco. */
+.citas__aviso-grupo--neutro .citas__avisos-lista {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-3);
+}
+
+.citas__avisos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin: var(--espacio-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citas__aviso {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  line-height: 1.4;
+}
+
+/* Lo que se pulsa es la persona (o el producto), no el aviso entero. */
+.citas__aviso-quien {
+  color: var(--color-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.citas__aviso-quien:hover {
+  color: var(--color-primario);
+  text-decoration: underline;
+}
+
+.citas__aviso-mas {
+  min-height: 32px;
+  margin-top: var(--espacio-1);
+  padding: 0 var(--espacio-2);
+  font-size: var(--texto-xs);
+}
+
+.citas__siguiente-encabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+}
+
+.citas__siguiente-paciente {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.citas__siguiente-codigo {
+  margin-top: 2px;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.citas__sin-columnas,
+.citas__vacio-titulo {
+  flex: 1;
+  text-align: center;
+}
+
+.citas__vacio-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.citas__sin-columnas {
+  padding: var(--espacio-7) var(--espacio-5);
+}
+
+/* --- Rejilla --- */
+
+.rejilla {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.rejilla__horas {
+  /* Ancho para «10 a. m.» y la marca «4:59 p. m.» (horas en a. m./p. m.,
+     pedido del 2026-12-14). */
+  width: 76px;
+  flex: none;
+  /* Alinea la primera hora con el inicio del lienzo, bajo la cabecera.
+     Mismo valor que ALTO_CABECERA en citas.js. */
+  padding-top: 72px;
+}
+
+.rejilla__hora {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: var(--espacio-3);
+}
+
+.rejilla__hora-texto {
+  transform: translateY(-7px);
+  white-space: nowrap;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  color: var(--agenda-hora-texto);
+}
+
+.rejilla__columnas {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: var(--espacio-2);
+}
+
+.rejilla__columna {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+  /* Sin overflow: hidden, que anularia la cabecera fija. */
+}
+
+/* La cabecera se queda fija al bajar por el dia: sin ella no se sabe de
+   quien es la columna. Redondea arriba porque la columna ya no recorta. */
+.rejilla__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  /* Alto fijo: es ALTO_CABECERA en citas.js, que alinea la columna de horas. */
+  height: 72px;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-bottom: 1px solid var(--color-borde);
+  border-radius: 13px 13px 0 0;
+  background-color: var(--color-superficie-suave);
+}
+
+/* Sin overflow: hidden (un elemento recortado tambien "se desplaza" al
+   enfocar la marca de la hora); el redondeo inferior lo da la ultima franja. */
+.rejilla__franja:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 13px 13px;
+}
+
+.rejilla__profesional {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.rejilla__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rejilla__especialidad {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+/* Ocupacion del dia: una barra fina y el dato escrito, que es lo que se lee. */
+.rejilla__ocupacion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-top: 2px;
+  min-width: 0;
+}
+
+/* La barra corre por el borde inferior de la cabecera, a todo su ancho: se
+   ve igual en una columna estrecha que en una ancha. */
+.rejilla__ocupacion-pista {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: var(--agenda-ocupacion-pista);
+}
+
+.rejilla__ocupacion-barra {
+  display: block;
+  height: 100%;
+  border-radius: 0 999px 999px 0;
+  background-color: var(--color-primario);
+  transition: width var(--transicion-suave);
+}
+
+.rejilla__ocupacion-texto {
+  flex: none;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  white-space: nowrap;
+}
+
+/* Cuantas citas tiene hoy: una pildora, no un numero suelto en la esquina. */
+.rejilla__cuenta {
+  flex: none;
+  margin-left: auto;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Columna sin citas: lo dice en el centro del lienzo, sin tapar los huecos. */
+.rejilla__sin-citas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--color-texto-tenue);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.rejilla__lienzo {
+  position: relative;
+  /* Arrastrar para crear una cita no debe seleccionar texto. */
+  user-select: none;
+}
+
+.rejilla__lienzo--trazando,
+.rejilla__lienzo--trazando .rejilla__hueco {
+  cursor: row-resize;
+}
+
+/* Mientras se traza, el texto de cada hueco estorba: manda la seleccion. */
+.rejilla__lienzo--trazando .rejilla__hueco-texto {
+  opacity: 0;
+}
+
+/* Horario que se esta marcando para una cita nueva. */
+.rejilla__seleccion {
+  position: absolute;
+  left: var(--espacio-1);
+  right: var(--espacio-1);
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  border: 2px dashed var(--color-primario);
+  border-radius: 10px;
+  background-color: var(--color-primario-suave);
+  pointer-events: none;
+}
+
+.rejilla__seleccion-texto {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Horas de hoy que ya pasaron: trama tenue por detras de las tarjetas, que
+   conservan todo su contraste. La hora sigue siendo pulsable. */
+.rejilla__pasado {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--agenda-pasado);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--agenda-pasado-trama) 0 6px,
+    transparent 6px 12px
+  );
+  pointer-events: none;
+}
+
+.rejilla__hora--pasada .rejilla__hora-texto {
+  color: var(--agenda-hora-pasada);
+  font-weight: 600;
+}
+
+/* Columna sobre la que se va a soltar una cita arrastrada (ADR-124). */
+.rejilla__lienzo--destino {
+  outline: 2px dashed var(--color-primario);
+  outline-offset: -2px;
+}
+
+.rejilla__bloque[draggable='true'] {
+  cursor: grab;
+}
+
+/* Cada hora es un cuadro bien delimitado: linea firme al cierre de la hora y
+   una guia punteada mas suave a la media hora, para ubicar los 30 minutos. */
+.rejilla__franja {
+  position: relative;
+  border-bottom: 2px solid var(--agenda-linea-hora);
+}
+
+.rejilla__franja::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--agenda-linea-media);
+  pointer-events: none;
+}
+
+.rejilla__bloques {
+  position: absolute;
+  inset: 0;
+  padding: 0 var(--espacio-1);
+  /* La capa no atrapa los clics: donde no hay tarjeta se alcanza el hueco. */
+  pointer-events: none;
+}
+
+.rejilla__bloque {
+  pointer-events: auto;
+}
+
+/* Hueco libre de la hora (franjas de una hora, reunion del 2026-10-08):
+   invisible hasta pasar el raton o enfocarlo, y entonces dice a que hora se
+   agendaria. `top` y `height` vienen del trozo libre; uno entero mide 144 px. */
+.rejilla__hueco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-primario-fuerte);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+/* Un turno de Biomecanica (40 min, 2026-12-17) puede pasar a la hora
+   siguiente: por encima de esa franja para que se pulse entero. */
+.rejilla__hueco--sigue {
+  z-index: 1;
+}
+
+.rejilla__hueco-texto {
+  opacity: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  transition: opacity var(--transicion);
+}
+
+.rejilla__hueco:hover,
+.rejilla__hueco:focus-visible {
+  background-color: var(--color-primario-suave);
+}
+
+.rejilla__hueco:hover .rejilla__hueco-texto,
+.rejilla__hueco:focus-visible .rejilla__hueco-texto {
+  opacity: 1;
+}
+
+.rejilla__hueco:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: -2px;
+}
+
+/* La tarjeta de una cita: el boton principal (abre el detalle) y, si la cita
+   se puede reprogramar, una franja lateral con el acceso directo. */
+.rejilla__bloque {
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-borde-fuerte);
+  border-left: 5px solid var(--color-borde-fuerte);
+  border-radius: 10px;
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto);
+  box-shadow: var(--sombra-sm);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform var(--transicion-suave),
+    box-shadow var(--transicion-suave),
+    border-color var(--transicion),
+    background-color var(--transicion);
+}
+
+.rejilla__bloque:hover {
+  z-index: 2;
+  transform: translateY(-1px);
+  box-shadow: var(--sombra-md);
+}
+
+.rejilla__cita {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rejilla__reprogramar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  /* Estrecho a proposito: cada pixel que no usa es ancho para el nombre. */
+  min-width: 32px;
+  padding: 0;
+  /* Tambien lo usa el boton «Agendar aqui» (ADR-121): sin el borde del navegador. */
+  border: 0;
+  border-left: 1px solid var(--agenda-velo);
+  cursor: pointer;
+  background-color: var(--agenda-velo);
+  color: inherit;
+  transition: background-color var(--transicion);
+}
+
+.rejilla__reprogramar:hover {
+  background-color: var(--agenda-velo-fuerte);
+}
+
+/* Sombreado alterno por hora: ayuda a seguir una fila a lo ancho de varias
+   columnas (reunion con el cliente del 2026-09-04). */
+.rejilla__franja:nth-child(even) {
+  background-color: var(--agenda-franja-alterna);
+}
+
+.rejilla__bloque:active {
+  transform: none;
+  box-shadow: var(--sombra-sm);
+}
+
+/* Cada situacion pinta borde, franja izquierda, fondo y texto con su terna de
+   la paleta de agenda (index.css). El borde completo, y no solo la franja,
+   hace que la tarjeta se recorte con nitidez sobre la cuadricula. */
+.rejilla__bloque--pendiente {
+  border-color: var(--agenda-pendiente);
+  background-color: var(--agenda-pendiente-tarjeta);
+  color: var(--agenda-pendiente-tinta);
+}
+
+/* La Pendiente ya confirmada, en verde (pedido de la clinica del 2026-12-16). */
+.rejilla__bloque--confirmado {
+  border-color: var(--agenda-confirmado);
+  background-color: var(--agenda-confirmado-tarjeta);
+  color: var(--agenda-confirmado-tinta);
+}
+
+/* Tintes vivos y claros con texto oscuro (ADR-110): se leen de lejos sin que
+   la rejilla se vuelva un muro de bloques oscuros. Nada se apaga: lo ya
+   resuelto se distingue por su color, no por su brillo. */
+.rejilla__bloque--atendido {
+  border-color: var(--agenda-atendido);
+  background-color: var(--agenda-atendido-tarjeta);
+  color: var(--agenda-atendido-tinta);
+}
+
+.rejilla__bloque--no_asistio {
+  border-color: var(--agenda-no-asistio);
+  background-color: var(--agenda-no-asistio-tarjeta);
+  color: var(--agenda-no-asistio-tinta);
+}
+
+/* No hay tono para Cancelado: la cita cancelada no se dibuja en la rejilla
+   (Rejilla.jsx), su franja queda libre. */
+
+/* Situaciones deducidas de la hora (no son estados de RB-09): la cita que
+   se esta atendiendo ahora y la Pendiente cuya hora ya paso sin registrar. */
+.rejilla__bloque--en_consulta {
+  border-color: var(--agenda-en-consulta);
+  background-color: var(--agenda-en-consulta-tarjeta);
+  color: var(--agenda-en-consulta-tinta);
+  box-shadow: var(--sombra-md);
+}
+
+.rejilla__bloque--sin_registrar {
+  border-color: var(--agenda-sin-registrar);
+  border-style: dashed;
+  border-left-style: solid;
+  background-color: var(--agenda-sin-registrar-tarjeta);
+  color: var(--agenda-sin-registrar-tinta);
+}
+
+/* La cita recien creada o reprogramada parpadea unas veces para ubicarla. */
+.rejilla__bloque--resaltado {
+  animation: rejilla-resaltar 1s ease-in-out 4;
+}
+
+@keyframes rejilla-resaltar {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--color-primario);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--color-primario);
+  }
+}
+
+/* Hora actual, solo en el dia de hoy: una marca en la columna de horas y una
+   guia punteada muy suave que queda por detras de los bloques, sin cruzarlos. */
+.rejilla__horas {
+  position: relative;
+}
+
+.rejilla__ahora-marca {
+  position: absolute;
+  right: var(--espacio-1);
+  /* Mismo desplazamiento que padding-top de .rejilla__horas (la cabecera). */
+  margin-top: 72px;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  font-family: var(--fuente-titulo);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: var(--sombra-sm);
+  animation: rejilla-pulso 2.4s ease-out infinite;
+}
+
+@keyframes rejilla-pulso {
+  0% {
+    box-shadow:
+      var(--sombra-sm),
+      0 0 0 0 var(--color-primario-halo);
+  }
+
+  70%,
+  100% {
+    box-shadow:
+      var(--sombra-sm),
+      0 0 0 8px transparent;
+  }
+}
+
+/* La hora actual cruza todas las columnas con una linea firme, por detras de
+   las tarjetas: se ve entre ellas y en los huecos, y la marca de la columna
+   de horas dice la hora exacta. */
+.rejilla__ahora {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid var(--color-primario);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.rejilla__ahora::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+}
+
+.rejilla__bloques {
+  z-index: 1;
+}
+
+.rejilla__en-consulta {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-aviso);
+}
+
+.rejilla__bloque--disponible {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: 7px 9px;
+  cursor: pointer;
+  border: 1px dashed var(--agenda-disponible);
+  border-left: 1px dashed var(--agenda-disponible);
+  background-color: var(--color-superficie);
+  color: var(--agenda-disponible-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.rejilla__bloque--disponible:hover {
+  border-color: var(--color-primario);
+  border-left-color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.rejilla__linea {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.rejilla__hora-bloque {
+  flex: none;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+/* El nombre es lo primero que se busca en la agenda: ocupa todo el ancho de
+   la tarjeta y, si hay altura, se parte en dos lineas antes que cortarse. */
+.rejilla__paciente {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  line-height: 1.15;
+  /* En mayusculas se lee de lejos desde el mostrador (reunion del 2026-09-04). */
+  text-transform: uppercase;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+/* Estado y avisos, debajo del nombre para no quitarle sitio. */
+.rejilla__insignias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px var(--espacio-1);
+}
+
+.rejilla__insignias:empty {
+  display: none;
+}
+
+.rejilla__duracion,
+.rejilla__contacto {
+  font-size: var(--texto-xs);
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sobre el tinte de la tarjeta, la pildora es un velo blanco con el mismo texto. */
+.rejilla__estado {
+  background-color: var(--agenda-velo);
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Avisos del paciente en la tarjeta (problematico, inasistencias): pildoras
+   cortas para no comerse el nombre. */
+.rejilla__aviso {
+  flex: none;
+  padding: 1px 6px;
+  font-size: 0.6875rem;
+}
+
+/* Un bloque corto tiene sitio para tres lineas: nombre; hora, estado y
+   contacto; motivo. */
+.rejilla__bloque--compacto .rejilla__cita {
+  gap: 2px;
+  padding: 5px 9px;
+}
+
+.rejilla__bloque--compacto .rejilla__linea {
+  width: 100%;
+}
+
+/* En un bloque compacto el nombre va en una sola linea, pero con todo el
+   ancho para el: el estado y los avisos bajan a la linea siguiente. */
+.rejilla__bloque--compacto .rejilla__paciente {
+  display: block;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rejilla__bloque--compacto .rejilla__insignias {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* Menos de media hora: una sola linea pegada al borde, sin aire que sobre. */
+.rejilla__bloque--breve .rejilla__cita {
+  justify-content: center;
+  padding: 1px 9px;
+}
+
+.rejilla__bloque--breve .rejilla__insignias {
+  display: none;
+}
+
+.rejilla__insignias .rejilla__contacto {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------------------
+   Reprogramar: disponibilidad y agenda del especialista destino
+   (reunion con el cliente del 2026-09-04)
+   --------------------------------------------------------------------------- */
+.citas__disponibilidad {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: var(--texto-sm);
+}
+
+.citas__disponibilidad--libre {
+  border-color: var(--color-exito);
+  background-color: var(--color-exito-suave);
+  color: var(--color-exito-texto);
+}
+
+.citas__disponibilidad--ocupado {
+  border-color: var(--color-aviso);
+  background-color: var(--color-aviso-suave);
+  color: var(--color-texto);
+}
+
+.citas__disponibilidad svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.citas__agenda-destino {
+  width: 100%;
+}
+
+.citas__sedes-agenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-4);
+}
+
+.citas__sede-agenda-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0 0 var(--espacio-2);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.citas__ocupaciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citas__ocupacion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: var(--alto-control);
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  background-color: var(--color-superficie);
+}
+
+.citas__ocupacion--actual {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+}
+
+.citas__ocupacion-hora {
+  flex: none;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.citas__ocupacion-quien {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--texto-sm);
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   Nueva cita (ADR-092)
+   --------------------------------------------------------------------------- */
+
+.citas__nueva-principal {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+}
+
+.citas__especialistas-tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+}
+
+.citas__especialista-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  flex: 1 1 220px;
+  min-width: 200px;
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transicion),
+    background-color var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.citas__especialista-tarjeta:hover {
+  border-color: var(--color-primario);
+  background-color: var(--color-superficie-suave);
+  box-shadow: var(--sombra-sm);
+}
+
+.citas__especialista-tarjeta--activa {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+}
+
+.citas__especialista-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.citas__especialista-nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.citas__especialista-detalle {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.citas__especialista-check {
+  flex: none;
+  color: var(--color-primario);
+}
+
+.citas__termina {
+  margin-top: var(--espacio-2);
+}
+
+.citas__resumen-estado {
+  margin: 0;
+}
+
+.citas__resumen-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+}
+
+.citas__resumen-checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.citas__resumen-checklist .citas__aviso-icono {
+  flex: none;
+  color: var(--color-aviso);
+}
+
+.citas__resumen-checklist .citas__ok-icono {
+  flex: none;
+  color: var(--color-exito);
+}
+
+.citas__resumen-ayuda {
+  display: flex;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.citas__resumen-ayuda svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Fase 2: atencion enriquecida y sugerencia de proxima cita */
+.citas__tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  flex-wrap: wrap;
+}
+
+.citas__atencion-datos {
+  display: grid;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+}
+
+.citas__atencion-datos dt {
+  color: var(--color-texto-tenue);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.citas__atencion-datos dd {
+  margin-top: var(--espacio-1);
+  white-space: pre-wrap;
+}
+
+.citas__fotos {
+  margin-top: var(--espacio-5);
+  padding-top: var(--espacio-4);
+  border-top: 1px solid var(--color-borde);
+}
+
+.citas__sugerencia {
+  color: var(--color-primario-fuerte);
+}
+
+/* Avisos sobre el paciente elegido (reunion del 2026-09-04). */
+.citas__aviso-paciente {
+  margin-top: var(--espacio-3);
+}
+
+/* ---------------------------------------------------------------------------
+   Pantallas estrechas
+   --------------------------------------------------------------------------- */
+
+/* La rejilla es su propia caja de desplazamiento, acotada a la ventana: asi
+   la cabecera de cada columna queda fija arriba y las horas a la izquierda
+   mientras se recorre el dia (una cabecera fija solo funciona dentro del
+   contenedor que se desplaza). No aplasta las columnas: cada una conserva un
+   ancho legible y el conjunto se desplaza en horizontal si hace falta. */
+/* La caja mide lo que mide el panel lateral (Siguiente, El dia, Avisos): el
+   area se estira y la rejilla, absoluta dentro de la caja, no aporta altura.
+   Asi la agenda termina donde termina el panel, sin una altura fija. */
+.area:has(> .rejilla-caja) {
+  align-items: stretch;
+}
+
+.rejilla-caja {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 480px;
+}
+
+.rejilla {
+  position: absolute;
+  inset: 0;
+  /* Las columnas miden lo que mide el dia y es la caja la que se desplaza;
+     si se estiraran a la caja, se desplazaria el lienzo y no la rejilla. */
+  align-items: flex-start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--espacio-1);
+}
+
+/* La agenda usa todo el ancho: el tope de 1720 px del contenido evita
+   lineas de lectura larguisimas, pero aqui mas ancho es mas sitio por
+   columna. Solo la agenda (columnas o filas), no el resto de pantallas. */
+.disposicion__contenido:has(.rejilla-caja, .citas__lista-caja),
+.pagina:has(> .area > .rejilla-caja, > .area > .citas__lista-caja) {
+  max-width: none;
+}
+
+/* En escritorio la agenda llega hasta el pie de la ventana, en columnas y en
+   filas: la disposicion, el contenido, la pagina y el area se estiran en
+   columna y la caja ocupa lo que queda, sea cual sea la altura de los filtros
+   de arriba. Si el panel lateral es mas alto, manda el panel y la pagina se
+   desplaza como siempre. */
+@media (min-width: 1201px) {
+  .disposicion:has(.rejilla-caja, .citas__lista-caja) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* En columna, el margen automatico lo encogeria a su contenido. */
+  .disposicion:has(.rejilla-caja, .citas__lista-caja) > .disposicion__contenido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .disposicion__contenido > .pagina:has(> .area > .rejilla-caja, > .area > .citas__lista-caja) {
+    flex: 1;
+  }
+
+  .pagina > .area:has(> .rejilla-caja, > .citas__lista-caja) {
+    flex: 1;
+  }
+
+  /* La lista de filas no aporta altura (como la rejilla, que es absoluta):
+     sin esto el dia entero estiraria la pagina en vez de desplazarse dentro
+     de la caja, y con pocas citas la caja se encogia a su contenido. */
+  .area > .citas__lista-caja {
+    max-height: none;
+    contain: size;
+  }
+}
+
+/* En una columna (tableta y movil) el panel va encima y nada da altura a la
+   caja: se le da una fraccion de la ventana. */
+@media (max-width: 1200px) {
+  .rejilla-caja {
+    height: 70vh;
+  }
+}
+
+.rejilla__columna {
+  min-width: 200px;
+}
+
+.rejilla__horas {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: var(--color-fondo);
+}
+
+@media (max-width: 600px) {
+  .citas__cabecera {
+    gap: var(--espacio-4);
+  }
+
+  .citas__navegador {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .citas__fecha {
+    width: 100%;
+    margin: var(--espacio-2) 0 0;
+    font-size: var(--texto-base);
+  }
+
+  .citas__filtros-agenda,
+  .citas__filtro,
+  .citas__buscar {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .citas__filtros .campo {
+    min-width: 100%;
+  }
+
+  .citas__pie-formulario > .boton {
+    flex: 1 1 auto;
+  }
+
+  .citas__especialista-tarjeta {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .rejilla__horas {
+    width: 48px;
+  }
+
+  .rejilla__columna {
+    min-width: 180px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Modo de vista: columnas (rejilla) o filas (lista por hora), ADR-110
+   --------------------------------------------------------------------------- */
+
+.citas__vistas {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+}
+
+.citas__vista {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: calc(var(--alto-control) - 8px);
+  padding: 0 var(--espacio-3);
+  border: 0;
+  border-radius: calc(var(--radio-md) - 3px);
+  background: none;
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.citas__vista:hover {
+  color: var(--color-primario-fuerte);
+}
+
+.citas__vista--activa,
+.citas__vista--activa:hover {
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+.citas__vista:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* La lista ocupa el sitio de la rejilla y comparte su caja de desplazamiento. */
+.citas__lista-caja {
+  flex: 1;
+  min-width: 0;
+  max-height: calc(100vh - 280px);
+  min-height: 480px;
+  overflow: auto;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+}
+
+.area:has(> .citas__lista-caja) {
+  align-items: stretch;
+}
+
+.lista-dia__franja + .lista-dia__franja {
+  border-top: 1px solid var(--color-borde);
+}
+
+/* La hora de la franja queda fija al bajar, como la cabecera de la rejilla. */
+.lista-dia__hora {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-4);
+  border-bottom: 1px solid var(--color-borde);
+  background-color: var(--color-superficie-suave);
+  color: var(--agenda-hora-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.lista-dia__filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada fila lleva su color en una franja ancha a la izquierda y en la pildora
+   del estado; el resto queda en blanco para que cincuenta filas se lean. */
+.lista-dia__fila {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-borde);
+  border-left: 8px solid var(--color-borde-fuerte);
+  transition: background-color var(--transicion);
+}
+
+.lista-dia__fila:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.lista-dia__cita {
+  flex: 1;
+  display: grid;
+  /* Columnas de ancho fijo o proporcional al de la fila, nunca al contenido:
+     si la del estado fuera «auto», cada fila tendria la suya y las columnas
+     no quedarian alineadas entre filas (pedido del 2026-12-14). */
+  grid-template-columns: 200px minmax(120px, 0.8fr) minmax(180px, 1.4fr) 190px minmax(100px, 1fr);
+  gap: var(--espacio-3);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 0;
+  background: none;
+  color: var(--color-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* De que hora a que hora (2026-12-10): las dos horas en grande y en una
+   linea, para leer el rango de un vistazo; debajo la duracion. */
+.lista-dia__cuando {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.lista-dia__rango {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--espacio-1);
+  white-space: nowrap;
+}
+
+.lista-dia__inicio {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lista-dia__guion {
+  color: var(--color-texto-tenue);
+  font-weight: 600;
+}
+
+.lista-dia__fin {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+  white-space: nowrap;
+}
+
+.lista-dia__especialista {
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.lista-dia__quien {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.lista-dia__paciente {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.lista-dia__contacto {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.lista-dia__estado-celda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+.lista-dia__estado {
+  font-weight: 700;
+}
+
+.lista-dia__aviso {
+  padding: 1px 6px;
+  font-size: 0.6875rem;
+}
+
+.lista-dia__motivo {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* La fila sin acceso a reprogramar reserva su hueco: asi todas las filas
+   tienen el mismo ancho para sus columnas. */
+.lista-dia__fila:not(:has(> .lista-dia__reprogramar))::after {
+  content: '';
+  flex: none;
+  width: 44px;
+  border-left: 1px solid transparent;
+}
+
+.lista-dia__reprogramar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  border-left: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.lista-dia__reprogramar:hover {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+/* La misma paleta que la rejilla: franja izquierda y pildora con el color pleno. */
+.lista-dia__fila--pendiente {
+  border-left-color: var(--agenda-pendiente);
+}
+
+.lista-dia__fila--pendiente .lista-dia__estado {
+  background-color: var(--agenda-pendiente-fondo);
+  color: var(--agenda-pendiente-texto);
+}
+
+.lista-dia__fila--confirmado {
+  border-left-color: var(--agenda-confirmado);
+}
+
+.lista-dia__fila--confirmado .lista-dia__estado {
+  background-color: var(--agenda-confirmado-fondo);
+  color: var(--agenda-confirmado-texto);
+}
+
+.lista-dia__fila--atendido {
+  border-left-color: var(--agenda-atendido);
+}
+
+.lista-dia__fila--atendido .lista-dia__estado {
+  background-color: var(--agenda-atendido-fondo);
+  color: var(--agenda-atendido-texto);
+}
+
+.lista-dia__fila--no_asistio {
+  border-left-color: var(--agenda-no-asistio);
+}
+
+.lista-dia__fila--no_asistio .lista-dia__estado {
+  background-color: var(--agenda-no-asistio-fondo);
+  color: var(--agenda-no-asistio-texto);
+}
+
+.lista-dia__fila--en_consulta {
+  border-left-color: var(--agenda-en-consulta);
+  background-color: var(--color-aviso-suave);
+}
+
+.lista-dia__fila--en_consulta .lista-dia__estado {
+  background-color: var(--agenda-en-consulta-fondo);
+  color: var(--agenda-en-consulta-texto);
+}
+
+.lista-dia__fila--sin_registrar {
+  border-left-color: var(--agenda-sin-registrar);
+}
+
+.lista-dia__fila--sin_registrar .lista-dia__estado {
+  background-color: var(--agenda-sin-registrar-fondo);
+  color: var(--agenda-sin-registrar-texto);
+}
+
+.lista-dia__fila--disponible {
+  border-left-color: var(--agenda-disponible);
+}
+
+.lista-dia__fila--disponible .lista-dia__paciente {
+  color: var(--agenda-disponible-texto);
+  text-transform: none;
+}
+
+/* Especialista libre (2026-12-10): fila propia, borde discontinuo y tinte
+   suave del color de «Disponible», para que no se confunda con una cita. */
+.lista-dia__fila--libre {
+  border-left: 8px dashed var(--agenda-disponible);
+  background-color: var(--agenda-franja-alterna);
+}
+
+.lista-dia__fila--libre:hover {
+  background-color: var(--color-primario-suave);
+}
+
+.lista-dia__fila--libre .lista-dia__inicio {
+  color: var(--agenda-hora-texto);
+}
+
+.lista-dia__paciente--libre {
+  color: var(--agenda-hora-texto);
+  font-size: var(--texto-base);
+  text-transform: none;
+}
+
+.lista-dia__fila--libre .lista-dia__estado {
+  border: 1px dashed var(--agenda-disponible);
+  background-color: var(--color-superficie);
+  color: var(--agenda-hora-texto);
+}
+
+.lista-dia__cita--lectura {
+  cursor: default;
+}
+
+.lista-dia__agendar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  color: var(--color-primario-fuerte);
+  font-weight: 600;
+}
+
+.lista-dia__cita:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: -2px;
+}
+
+.lista-dia__fila--resaltada {
+  animation: rejilla-resaltar 1s ease-in-out 4;
+}
+
+@media (max-width: 960px) {
+  .lista-dia__cita {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--espacio-1);
+  }
+
+  .lista-dia__quien {
+    grid-column: 1 / -1;
+  }
+
+  .lista-dia__motivo {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+
+/* Leyenda de los colores de la rejilla (ADR-110): chips con el mismo tinte,
+   tinta y borde que las tarjetas, bajo los filtros. */
+.citas__colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin: calc(-1 * var(--espacio-2)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citas__color {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: 2px 10px 2px 8px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-left-width: 4px;
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.citas__color--pendiente {
+  border-color: var(--agenda-pendiente);
+  background-color: var(--agenda-pendiente-tarjeta);
+  color: var(--agenda-pendiente-tinta);
+}
+
+.citas__color--confirmado {
+  border-color: var(--agenda-confirmado);
+  background-color: var(--agenda-confirmado-tarjeta);
+  color: var(--agenda-confirmado-tinta);
+}
+
+.citas__color--en_consulta {
+  border-color: var(--agenda-en-consulta);
+  background-color: var(--agenda-en-consulta-tarjeta);
+  color: var(--agenda-en-consulta-tinta);
+}
+
+.citas__color--atendido {
+  border-color: var(--agenda-atendido);
+  background-color: var(--agenda-atendido-tarjeta);
+  color: var(--agenda-atendido-tinta);
+}
+
+.citas__color--no_asistio {
+  border-color: var(--agenda-no-asistio);
+  background-color: var(--agenda-no-asistio-tarjeta);
+  color: var(--agenda-no-asistio-tinta);
+}
+
+.citas__color--sin_registrar {
+  border-color: var(--agenda-sin-registrar);
+  border-style: dashed;
+  border-left-style: solid;
+  background-color: var(--agenda-sin-registrar-tarjeta);
+  color: var(--agenda-sin-registrar-tinta);
+}
+
+.citas__color--disponible {
+  border-color: var(--agenda-disponible);
+  border-style: dashed;
+  border-left-style: solid;
+  color: var(--agenda-disponible-texto);
+}
+
+.citas__color--cruzada {
+  border-color: var(--color-error);
+  background-color: var(--color-error-suave);
+  color: var(--color-error-texto);
+}
+
+/* Alta rapida de paciente desde la nueva cita (ADR-120). */
+.citas__nuevo-paciente {
+  align-self: flex-start;
+}
+
+.citas__alta-paciente {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}
+
+.citas__alta-paciente-titulo {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-base);
+  font-weight: 600;
+}
+
+.citas__alta-paciente-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--espacio-3);
+}
+
+.citas__alta-paciente-pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+}
+
+/* Mover o correr citas desde la Agenda (ADR-124): el panel va sobre la rejilla. */
+.citas__mover {
+  margin-bottom: var(--espacio-4);
+}
+
+/* Historial de cambios de la cita (ADR-124), el mas reciente primero. */
+.citas__historial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.citas__historial-cambio {
+  padding-left: var(--espacio-3);
+  border-left: 3px solid var(--color-primario-suave-fuerte);
+}
+
+.citas__historial-que,
+.citas__historial-motivo {
+  margin: 0;
+}
+
+/* Cita de un paciente de otro grupo de sedes (ADR-127): solo dice que el
+   especialista esta ocupado. Gris y rayada, sin tono de estado, porque no es
+   de esta sede ni se abre; el cursor normal avisa que no responde al clic. */
+.rejilla__bloque--ocupado {
+  cursor: default;
+  border-color: var(--color-cancelado);
+  border-left-color: var(--color-cancelado);
+  background-color: var(--color-cancelado-suave);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 8px,
+    var(--color-borde) 8px 9px
+  );
+  color: var(--color-cancelado-texto);
+  box-shadow: none;
+}
+
+.rejilla__bloque--ocupado:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.rejilla__cita--ocupada {
+  cursor: default;
+}
+
+.lista-dia__fila--ocupado {
+  border-left-color: var(--color-cancelado);
+  background-color: var(--color-cancelado-suave);
+  color: var(--color-cancelado-texto);
+}
+
+.lista-dia__fila--ocupado:hover {
+  background-color: var(--color-cancelado-suave);
+}
+
+.lista-dia__cita--ocupada {
+  cursor: default;
+}
+
+/* Paciente nuevo (decision del 2026-12-08). La etiqueta solida ya tiene su
+   aro blanco; aqui solo se ajusta al sitio de cada pantalla. */
+.rejilla__nuevo {
+  flex: none;
+  padding: 1px var(--espacio-2);
+}
+
+.lista-dia__nuevo,
+.citas__paciente-elegido-nombre .etiqueta--nuevo {
+  margin-left: var(--espacio-2);
+  vertical-align: middle;
+}
+
+.citas__resultados-paciente .etiqueta--nuevo {
+  vertical-align: middle;
+}
+
+/* Vista rapida de una cita al pasar el raton (o enfocarla con el teclado).
+   Se coloca por JS junto a la tarjeta; hasta entonces no se ve. */
+.rapida {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: grid;
+  gap: var(--espacio-2);
+  width: 300px;
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+  visibility: hidden;
+}
+
+.rapida--colocada {
+  visibility: visible;
+  animation: rapida-aparecer 140ms ease-out both;
+}
+
+@keyframes rapida-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.rapida p {
+  margin: 0;
+}
+
+.rapida__hora {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  color: var(--color-primario-fuerte);
+}
+
+.rapida__paciente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-base);
+  font-weight: 600;
+}
+
+.rapida__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.rapida__datos {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-top: var(--espacio-2);
+  border-top: 1px solid var(--color-borde);
+  font-size: var(--texto-sm);
+}
+
+.rapida__datos div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: var(--espacio-2);
+}
+
+.rapida__datos dt {
+  color: var(--color-texto-tenue);
+}
+
+.rapida__datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rapida__avisos {
+  display: grid;
+  gap: var(--espacio-1);
+  font-size: var(--texto-sm);
+}
+
+/* Ayuda de atajos: un boton cuadrado con el icono del teclado. */
+.citas__atajos {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.citas__atajos:hover {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.citas__atajos:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.atajos {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--espacio-2);
+  margin: var(--espacio-2) 0 0;
+}
+
+.atajos__fila {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.atajos__fila dt {
+  display: flex;
+  gap: 4px;
+}
+
+.atajos__fila dd {
+  margin: 0;
+}
+
+.atajos__tecla {
+  min-width: 32px;
+  padding: 3px 8px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-bottom-width: 3px;
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Pasos de "Nueva cita": guian el orden sin esconder nada. Cada paso lleva a
+   su seccion; el hecho se marca con un check y el siguiente, en primario. */
+.pasos {
+  display: flex;
+  gap: var(--espacio-2);
+  margin: 0 0 var(--espacio-5);
+  padding: var(--espacio-2);
+  list-style: none;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+  overflow-x: auto;
+}
+
+.pasos__paso {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 150px;
+}
+
+/* El hilo que une un paso con el siguiente. */
+.pasos__paso + .pasos__paso::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--espacio-2) * -1);
+  width: var(--espacio-2);
+  height: 2px;
+  background-color: var(--color-borde-fuerte);
+}
+
+.pasos__paso--hecho + .pasos__paso::before {
+  background-color: var(--color-primario);
+}
+
+.pasos__boton {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 0;
+  border-radius: var(--radio-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.pasos__boton:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.pasos__boton:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.pasos__marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-borde-fuerte);
+  border-radius: 50%;
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  transition:
+    background-color var(--transicion-suave),
+    border-color var(--transicion-suave),
+    color var(--transicion-suave);
+}
+
+.pasos__paso--actual .pasos__marca {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+  box-shadow: 0 0 0 4px var(--color-primario-suave);
+}
+
+.pasos__paso--hecho .pasos__marca {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  animation: paso-hecho 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes paso-hecho {
+  0% {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pasos__textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pasos__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.pasos__paso--actual .pasos__titulo {
+  color: var(--color-primario-fuerte);
+}
+
+.pasos__detalle {
+  overflow: hidden;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* En pantalla ancha los pasos acompañan el desplazamiento, justo bajo la
+   barra superior (60 px). Al saltar desde un paso, la seccion no queda
+   debajo de la barra ni de los pasos. */
+.citas__seccion {
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 900px) {
+  .pasos {
+    position: sticky;
+    top: calc(60px + var(--espacio-3));
+    z-index: 5;
+  }
+
+  .citas__seccion {
+    scroll-margin-top: 176px;
+  }
+}
+
+.citas__seccion > .tarjeta__titulo:focus {
+  outline: none;
+}
+
+/* Horas libres del especialista: botones que ponen la hora de inicio. */
+.horas-libres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: var(--espacio-4) 0;
+  padding: var(--espacio-4);
+  border: 1px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}
+
+.horas-libres__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.horas-libres__titulo svg {
+  color: var(--color-primario);
+}
+
+.horas-libres__grupo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+}
+
+.horas-libres__momento {
+  flex: none;
+  width: 64px;
+  padding-top: 12px;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.horas-libres__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.horas-libres__hora {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    border-color var(--transicion),
+    color var(--transicion),
+    transform var(--transicion);
+}
+
+.horas-libres__hora:hover:not(:disabled) {
+  border-color: var(--color-primario);
+  color: var(--color-primario-fuerte);
+  transform: translateY(-1px);
+}
+
+.horas-libres__hora:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.horas-libres__hora[aria-pressed='true'] {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+/* Hora en que termino una cita atendida (2026-12-10): registrar la atencion
+   la cierra a esa hora. */
+.citas__termino {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+/* Cita sin asignar: «cualquier podologo» (decision del 2026-12-10). */
+.citas__avatar-sin-asignar {
+  background: var(--agenda-franja-alterna);
+  color: var(--agenda-hora-texto);
+  border: 2px dashed var(--agenda-disponible);
+}
+
+.rejilla__columna--sin-asignar .rejilla__lienzo {
+  background: var(--agenda-franja-alterna);
+}
+
+/* Linea del dia (LineaDelDia.jsx, pedido del 2026-12-12): la hora de inicio
+   sobre el dia del especialista. Sus citas en gris, la que se agenda en el
+   primario (en rojo si se cruza) y, al pasar el raton, como quedaria. La
+   pista mide 56 px: es lo que se pulsa. */
+.linea-dia {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: var(--espacio-3) 0 var(--espacio-4);
+}
+
+.linea-dia__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.linea-dia__resumen {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.linea-dia__resumen-cruza {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.linea-dia__resumen-anotada {
+  padding: 0 var(--espacio-1);
+  border-radius: var(--radio-sm);
+  background-color: var(--agenda-sin-registrar-fondo);
+  color: var(--agenda-sin-registrar-texto);
+  font-weight: 600;
+}
+
+.linea-dia__resumen strong {
+  color: var(--color-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.linea-dia__ajustes {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.linea-dia__ajuste {
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.linea-dia__pista {
+  position: relative;
+  height: 64px;
+  margin-top: var(--espacio-6);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-fondo);
+  cursor: crosshair;
+  /* El dedo arrastra la hora en vez de desplazar la pagina. */
+  touch-action: none;
+  user-select: none;
+}
+
+.linea-dia__pista--sobre-la-cita {
+  cursor: grab;
+}
+
+.linea-dia__pista--arrastrando {
+  cursor: grabbing;
+}
+
+/* Mientras se arrastra, la cita sigue al puntero sin retardo. */
+.linea-dia__pista--arrastrando .linea-dia__tramo {
+  transition: none;
+  box-shadow: var(--sombra-lg);
+}
+
+.linea-dia__pista--deshabilitada {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.linea-dia__marca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--color-borde-fuerte);
+  pointer-events: none;
+}
+
+/* La media hora, mas tenue: ayuda a apuntar sin competir con las horas. */
+.linea-dia__marca--media {
+  top: 30%;
+  bottom: 30%;
+  border-left: 1px dashed var(--color-borde-fuerte);
+}
+
+.linea-dia__marca-hora {
+  position: absolute;
+  top: calc(-1 * var(--espacio-5));
+  transform: translateX(-50%);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.linea-dia__pasado {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radio-md) 0 0 var(--radio-md);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--agenda-pasado-trama) 0 6px,
+    transparent 6px 12px
+  );
+  pointer-events: none;
+}
+
+/* Las citas que ya tiene el especialista, bien visibles para no cruzarse:
+   en gris de ocupado (el rojo es de «se cruza»), por encima de la trama de
+   las horas pasadas. */
+.linea-dia__cita {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  bottom: 6px;
+  overflow: hidden;
+  border: 1px solid var(--agenda-ocupado);
+  border-left-width: 4px;
+  border-radius: var(--radio-sm);
+  background-color: var(--agenda-ocupado-tarjeta);
+}
+
+/* Paso sin atenderse (no asistio, sin registrar) y ya no bloquea el horario
+   (ADR-121): relleno solido con el color de «Sin registrar» de la agenda,
+   para que se vea tan claro como la cita que se agenda. */
+.linea-dia__cita--no-bloquea {
+  border-color: var(--agenda-sin-registrar);
+  background-color: var(--agenda-sin-registrar-fondo);
+}
+
+.linea-dia__cita-texto {
+  display: block;
+  overflow: hidden;
+  padding: 0 var(--espacio-2);
+  color: var(--agenda-ocupado-tinta);
+  font-size: var(--texto-xs);
+  line-height: 48px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.linea-dia__cita--no-bloquea .linea-dia__cita-texto {
+  color: var(--agenda-sin-registrar-texto);
+}
+
+.linea-dia__tramo {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 6px;
+  border-radius: var(--radio-sm);
+  background-color: var(--color-primario);
+  box-shadow: var(--sombra-sm);
+  pointer-events: none;
+  transition: left var(--transicion), width var(--transicion);
+}
+
+.linea-dia__tramo--fantasma {
+  border: 2px dashed var(--color-primario);
+  background-color: var(--color-primario-suave);
+  box-shadow: none;
+  transition: none;
+}
+
+.linea-dia__tramo--cruza {
+  background-color: var(--color-error);
+}
+
+.linea-dia__tramo--fantasma.linea-dia__tramo--cruza {
+  border-color: var(--color-error);
+  background-color: var(--color-error-suave);
+}
+
+.linea-dia__tramo--elegido {
+  z-index: 2;
+}
+
+.linea-dia__tramo--fantasma {
+  z-index: 2;
+}
+
+/* La hora va dentro del bloque: arriba tapaba la escala de horas. */
+.linea-dia__tramo-hora {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 var(--espacio-1);
+  color: var(--color-sobre-primario);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.linea-dia__tramo--fantasma .linea-dia__tramo-hora {
+  color: var(--color-primario-fuerte);
+}
+
+.linea-dia__tramo--fantasma.linea-dia__tramo--cruza .linea-dia__tramo-hora {
+  color: var(--color-error);
+}
+
+.linea-dia__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-3);
+  margin: 0;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.linea-dia__muestra {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  margin-right: calc(-1 * var(--espacio-2));
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.linea-dia__muestra--ocupada {
+  border-left: 3px solid var(--agenda-ocupado);
+  background-color: var(--agenda-ocupado-tarjeta);
+}
+
+.linea-dia__muestra--no-bloquea {
+  background-color: var(--agenda-sin-registrar-fondo);
+}
+
+.linea-dia__muestra--elegida {
+  background-color: var(--color-primario);
+}
+
+.linea-dia__muestra--cruza {
+  background-color: var(--color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linea-dia__tramo {
+    transition: none;
+  }
+}
+
+/* Duraciones de un clic junto al campo de minutos. */
+.duracion-rapida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+
+.duracion-rapida__opcion {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.duracion-rapida__opcion:hover:not(:disabled) {
+  border-color: var(--color-primario);
+}
+
+.duracion-rapida__opcion[aria-pressed='true'] {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+/* Campo de hora (CampoHora.jsx, pedido del 2026-12-12): escrita a mano y,
+   al lado, una lista corta propia que empieza en la hora puesta. */
+.campo-hora {
+  position: relative;
+}
+
+.campo-hora__controles {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.campo-hora__texto {
+  flex: 1 1 7ch;
+  min-width: 7ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.campo-hora__periodo {
+  flex: 0 0 auto;
+  padding: 0 var(--espacio-3);
+}
+
+.campo-hora__boton {
+  flex: 0 0 auto;
+  gap: var(--espacio-1);
+}
+
+/* Cinco horas a la vista; el resto, desplazando. */
+.campo-hora__lista {
+  position: absolute;
+  z-index: 20;
+  top: calc(var(--alto-control) + var(--espacio-1));
+  right: 0;
+  left: 0;
+  max-height: calc(44px * 5 + var(--espacio-2));
+  margin: 0;
+  padding: var(--espacio-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+  list-style: none;
+}
+
+.campo-hora__lista:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+.campo-hora__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-height: 44px;
+  padding: 0 var(--espacio-3);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.campo-hora__opcion--activa {
+  background-color: var(--color-fondo);
+}
+
+.campo-hora__opcion--puesta {
+  color: var(--color-primario-fuerte);
+  font-weight: 700;
+}
+
+.campo-hora__opcion-hora {
+  font-variant-numeric: tabular-nums;
+}
+
+.campo-hora__nota {
+  padding: 0 var(--espacio-2);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+.campo-hora__nota--ocupado {
+  background-color: var(--color-error-suave);
+  color: var(--color-error);
+}
+
+.campo-hora__nota--sin-atender {
+  background-color: var(--agenda-sin-registrar-fondo);
+  color: var(--agenda-sin-registrar-texto);
+}
+
+/* El paciente pidio a este especialista (2026-12-12): piecitos en primario,
+   en un circulo para que se note junto al nombre. */
+.solicitado {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+.solicitado--texto {
+  gap: var(--espacio-1);
+  width: auto;
+  height: auto;
+  padding-inline: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-pill);
+  font-weight: 700;
+}
+
+.rejilla__solicitado,
+.lista-dia__solicitado {
+  margin-inline-start: var(--espacio-2);
+  vertical-align: middle;
+}
+
+/* En Columnas la tarjeta puede ser de 30 min: un poco mas chico, sin crecer la linea. */
+.rejilla__solicitado {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.rejilla__solicitado svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.citas__solicitado {
+  margin-top: var(--espacio-3);
+}
+
+.citas__solicitado svg {
+  flex: none;
+  color: var(--color-primario);
+}
+
+/* Filtro de especialidades de la Agenda (2026-12-12): varias a la vez. */
+.filtro-especialidades {
+  position: relative;
+}
+
+.filtro-especialidades__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-width: 13rem;
+  color: var(--color-texto);
+  text-align: start;
+}
+
+.filtro-especialidades__boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.filtro-especialidades__resumen {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filtro-especialidades__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--espacio-1));
+  left: 0;
+  display: grid;
+  min-width: 100%;
+  padding: var(--espacio-1);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+}
+
+.filtro-especialidades__opcion {
+  min-height: 44px;
+  border-color: transparent;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .filtro-especialidades {
+    width: 100%;
+  }
+}
+
+/* Archivo del paciente del tamaño de su nombre (tarjeta, fila y vista
+   rapida), y celular con sus atajos de copiar y WhatsApp (pedido de la
+   clinica del 2026-12-14). Hereda el tamaño y el peso del nombre. */
+.cita__archivo,
+.rapida__archivo {
+  white-space: nowrap;
+}
+
+/* Codigo de archivo y celular en negrita y a color pleno (pedido del
+   2026-12-14): se leen de un vistazo para buscar la carpeta o escribir. */
+.cita__archivo,
+.rapida__archivo,
+.cita__celular {
+  font-weight: 700;
+}
+
+/* En la tarjeta manda la tinta de su estado; fuera de ella, el texto pleno. */
+.lista-dia__contacto .cita__celular,
+.rapida__celular .cita__celular,
+.pagina__subtitulo .cita__archivo,
+.pagina__subtitulo .cita__celular {
+  color: var(--color-texto);
+}
+
+.rejilla__contacto .cita__celular,
+.lista-dia__contacto .cita__celular {
+  font-size: var(--texto-sm);
+}
+
+.rejilla__contacto {
+  opacity: 1;
+}
+
+.rapida__celular,
+.citas__celular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+/* Nueva cita: el boton «Crear cita» en una barra fija abajo mientras se
+   recorre el formulario (pedido de la clinica del 2026-12-14). */
+.citas__barra-crear {
+  position: sticky;
+  bottom: var(--espacio-3);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+}
+
+.citas__barra-crear-resumen {
+  margin: 0;
+  min-width: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.citas__barra-crear > .boton {
+  flex: none;
+  min-width: 10rem;
+}
+
+/* a. m./p. m. de la hora en Filas (pedido del 2026-12-14): mas pequeño que
+   la hora, para que «11:00 a. m. – 12:00 p. m.» quepa en su columna. */
+.lista-dia__sufijo {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+/* Citas cruzadas del mismo especialista (pedido de la clinica del 2026-12-15):
+   toda la fila o el bloque en rojo, con «Se cruza» escrito. Va despues de los
+   estados para mandar sobre su color. */
+.lista-dia__fila--cruzada {
+  border-left-color: var(--color-error);
+  background-color: var(--color-error-suave);
+}
+
+.lista-dia__fila--cruzada .lista-dia__cita:hover {
+  background-color: var(--color-error-suave);
+}
+
+.rejilla__bloque--cruzada {
+  border-color: var(--color-error);
+  border-style: solid;
+  background-color: var(--color-error-suave);
+  color: var(--color-error-texto);
+}
+
+/* Sobre el fondo rojo de la fila, la etiqueta «Se cruza» necesita su borde. */
+.lista-dia__fila--cruzada .etiqueta--error,
+.rejilla__bloque--cruzada .etiqueta--error {
+  border: 1px solid var(--color-error);
+}
+
+/* Numero de la cita en el dia, por hora (pedido de la clinica del
+   2026-12-15): para saber cuantas hay sin contar casilleros. */
+.lista-dia__numero {
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.rejilla__numero {
+  flex: 0 0 auto;
+  margin-right: var(--espacio-1);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filtro de procedimientos al registrar la atencion (2026-12-15). */
+.citas__filtro-procedimientos {
+  margin-bottom: var(--espacio-2);
+}
+
+/* ---------------------------------------------------------------------------
+   En que va la cita y quien lo hace (2026-12-16): para personal que recien
+   usa el sistema. Los pasos dicen su nombre; el color acompaña.
+   --------------------------------------------------------------------------- */
+
+.citas__quienes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-5);
+  margin: var(--espacio-2) 0 0;
+}
+
+.citas__quienes > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.citas__quienes dt {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.citas__quienes dd {
+  margin: 0;
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.citas__cabecera-marcas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  flex-wrap: wrap;
+}
+
+.quien {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-pill);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recorrido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.recorrido__titulo {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.recorrido__pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recorrido__paso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2);
+  border-radius: var(--radio-md);
+  color: var(--color-texto-tenue);
+}
+
+.recorrido__paso--hecho {
+  color: var(--color-texto);
+}
+
+.recorrido__paso--actual {
+  background-color: var(--color-primario-suave);
+  color: var(--color-texto);
+}
+
+.recorrido__marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-borde-fuerte);
+  border-radius: 50%;
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.recorrido__paso--hecho .recorrido__marca {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+.recorrido__paso--actual .recorrido__marca {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.recorrido__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 3px;
+}
+
+.recorrido__nombre {
+  font-weight: 600;
+}
+
+.recorrido__detalle {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.recorrido__siguiente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-3);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}
+
+.recorrido__siguiente--tuyo {
+  outline: 2px solid var(--color-primario);
+  outline-offset: -2px;
+}
+
+.recorrido__siguiente--tuyo .quien {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+/* Ayuda de la agenda: quien hace que y los pasos de una cita (2026-12-16). */
+.citas__ayuda {
+  gap: var(--espacio-2);
+}
+
+.dialogo--ayuda {
+  width: min(100%, 580px);
+  max-height: calc(100dvh - var(--espacio-6));
+  overflow-y: auto;
+}
+
+.ayuda-agenda {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.ayuda-agenda__titulo {
+  margin: var(--espacio-3) 0 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ayuda-agenda__roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+}
+
+.ayuda-agenda__rol {
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.ayuda-agenda__rol--tuyo {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+}
+
+.ayuda-agenda__rol dt {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  font-weight: 700;
+}
+
+.ayuda-agenda__rol dd {
+  margin: 2px 0 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.ayuda-agenda__pasos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding-left: var(--espacio-5);
+  font-size: var(--texto-sm);
+}
+
+/* Detalle de la cita: todas las tarjetas del mismo ancho (2026-12-16). Cada
+   una medía lo de su texto y la columna se leía desordenada. */
+.citas--detalle > .tarjeta {
+  align-self: stretch;
+}
+
+/* Ventas hechas desde la cita (2026-12-16). */
+.citas__ventas-hechas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citas__ventas-hechas li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  background-color: var(--color-exito-suave);
+  color: var(--color-exito-texto);
+}
+
+/* Procedimientos de la atencion: sugeridos arriba y el resto debajo (2026-12-16). */
+.citas__grupo-procedimientos {
+  margin: var(--espacio-3) 0 0;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.casilla__marca {
+  padding: 0 var(--espacio-2);
+  border-radius: var(--radio-pill);
+  background: var(--color-primario-suave);
+  color: var(--color-primario);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+/* Filas sin citas (y con «Solo citas»): el aviso no va pegado al borde. */
+.citas__lista-caja > .citas__vacio {
+  margin: 0;
+  padding: var(--espacio-6) var(--espacio-5);
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+/* Productos cobrados con la atencion (2026-12-16). */
+.citas__productos-cobrados {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citas__cobro-desglose {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  font-weight: 400;
+}

@@ -1,0 +1,148 @@
+/* Caja (RF-18, ADR-115): caja del dia por sede con arqueo y cierre, e
+   historial de cierres. Reutiliza las primitivas de ui.css. */
+
+.caja {
+  width: 100%;
+}
+
+.caja__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  margin-top: var(--espacio-4);
+}
+
+.caja__herramientas .selector {
+  min-width: 200px;
+}
+
+.caja__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  max-width: 100%;
+}
+
+.caja__fecha input {
+  min-width: 0;
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.caja__indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--espacio-4);
+  width: 100%;
+  margin-top: var(--espacio-5);
+}
+
+.caja__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: var(--espacio-5);
+  align-items: start;
+  width: 100%;
+  margin-top: var(--espacio-5);
+}
+
+.caja__tablas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-5);
+  min-width: 0;
+}
+
+.caja .tabla td.caja__cifra,
+.caja .tabla th.caja__cifra {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.caja__vacio {
+  margin: var(--espacio-6) 0;
+  color: var(--color-texto-suave);
+}
+
+.caja__pie-tabla td {
+  font-weight: 600;
+  border-top: 2px solid var(--color-borde);
+}
+
+/* Cierre */
+
+.cierre {
+  position: sticky;
+  top: var(--espacio-5);
+}
+
+.cierre__arqueo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: var(--espacio-2);
+  column-gap: var(--espacio-4);
+  margin: var(--espacio-4) 0;
+}
+
+.cierre__arqueo dt {
+  color: var(--color-texto-suave);
+}
+
+.cierre__arqueo dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.cierre__arqueo dd.cierre__total {
+  font-size: var(--texto-lg);
+  color: var(--color-primario-fuerte);
+}
+
+.cierre__diferencia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin: var(--espacio-4) 0;
+}
+
+.cierre__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+}
+
+.cierre__confirmar {
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-aviso);
+  border-radius: var(--radio-md);
+  background: var(--color-aviso-suave);
+  margin-top: var(--espacio-4);
+}
+
+.cierre__firmado {
+  margin-top: var(--espacio-3);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+@media (max-width: 900px) {
+  .caja__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cierre {
+    position: static;
+  }
+}

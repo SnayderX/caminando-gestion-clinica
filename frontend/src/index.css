@@ -1,0 +1,384 @@
+/*
+ * Tokens y base visual de Caminando (ADR-063, desarrollado por ADR-092).
+ *
+ * Lexend para titulos y navegacion (disenada para legibilidad) y Source Sans 3
+ * para texto corrido. Ambas con respaldo de sistema por si no hay red.
+ *
+ * Los nombres de token no cambian nunca a la ligera: son el punto unico de
+ * cambio del sistema y las pantallas dependen de ellos.
+ */
+/* Las fuentes se sirven desde nuestro propio servidor (main.jsx): sin
+   conexion a Google en cada visita. Son variables: un archivo por alfabeto
+   cubre todos los grosores, y el navegador solo baja el alfabeto latino. */
+
+:root {
+  /* Color (ADR-119): paleta lavanda. El primario es un indigo suave (6:1
+     sobre blanco, AA en texto normal y botones) y fondos, bordes y textos
+     llevan un tinte lavanda muy leve. Los estados semanticos y la Agenda no
+     cambian: se leen igual desde el mostrador con cualquier primario. */
+  --color-fondo: #f6f6fc;
+  --color-superficie: #ffffff;
+  --color-superficie-suave: #eeeefb;
+  --color-borde: #e1e0f2;
+  --color-borde-fuerte: #c8c6e6;
+
+  --color-texto: #1e1d3a;
+  --color-texto-suave: #56557a;
+  --color-texto-tenue: #7a7999;
+
+  --color-primario: #5753c9;
+  --color-primario-fuerte: #423eaa;
+  --color-primario-suave: #e6e5f9;
+  --color-sobre-primario: #ffffff;
+  /* Placa del logo de la clinica en tema oscuro: su texto es negro. */
+  --color-logo-placa: #ffffff;
+  /* Bandas de marca (bienvenida de Inicio, perfil, acceso): el indigo de
+     siempre en los dos temas, con texto blanco. El primario no sirve ahi:
+     en tema oscuro se aclara para leerse sobre fondo oscuro. */
+  --color-marca: #5753c9;
+  --color-marca-fuerte: #423eaa;
+  --color-sobre-marca: #ffffff;
+  /* Texto y trazos sobre la banda de color de la bienvenida (Inicio). */
+  --color-sobre-primario-suave: rgb(255 255 255 / 82%);
+  --color-sobre-primario-trazo: rgb(255 255 255 / 22%);
+  --color-sobre-primario-huella: rgb(255 255 255 / 9%);
+
+  --color-exito: #15803d;
+  --color-exito-suave: #dcfce7;
+  --color-sobre-exito: #ffffff;
+  --color-aviso: #b45309;
+  --color-aviso-suave: #fef3c7;
+  --color-error: #dc2626;
+  --color-error-suave: #fee2e2;
+  --color-sobre-error: #ffffff;
+  --color-error-fuerte: #b91c1c;
+
+  --color-foco: #6a66dd;
+
+  /* Texto sobre los fondos suaves de estado (contraste AA) y el gris del
+     cancelado, que no es un estado semantico sino algo que ya no cuenta. */
+  --color-exito-texto: #14532d;
+  --color-error-texto: #7f1d1d;
+  --color-cancelado: #cfcee0;
+  --color-cancelado-suave: #f3f3f8;
+  --color-cancelado-texto: #8a89a3;
+  --color-primario-suave-fuerte: #d4d2f5;
+  --color-primario-halo: rgb(87 83 201 / 28%);
+
+  /* Paciente nuevo (decision del 2026-12-08): un tono que no usa ningun
+     estado de la agenda, para que se vea de lejos sobre cualquier tarjeta. */
+  --color-nuevo: #0f766e;
+  --color-nuevo-suave: #ccfbf1;
+  --color-nuevo-texto: #134e4a;
+  --color-sobre-nuevo: #ffffff;
+
+  /* Agenda: paleta propia de la rejilla horaria. Los estados de la cita
+     necesitan leerse de un vistazo desde el mostrador, asi que llevan colores
+     mas vivos que los semanticos generales, con texto que mantiene AA sobre su
+     fondo. Cada situacion tiene tres tonos: borde, fondo pleno y texto sobre
+     el pleno (blanco, u oscuro sobre el ambar), que usa la vista en filas
+     (ADR-110). Cancelado no tiene: esa cita no se dibuja en la rejilla. */
+  /* Colores que pidio la clinica el 2026-12-16: Pendiente rojo, Confirmado
+     verde, En consulta amarillo y Atendido azul. No asistio pasa a gris para
+     no confundirse con Pendiente. */
+  --agenda-pendiente: #dc2626;
+  --agenda-pendiente-fondo: #dc2626;
+  --agenda-pendiente-texto: #ffffff;
+  --agenda-confirmado: #15803d;
+  --agenda-confirmado-fondo: #15803d;
+  --agenda-confirmado-texto: #ffffff;
+  --agenda-atendido: #2563eb;
+  --agenda-atendido-fondo: #2563eb;
+  --agenda-atendido-texto: #ffffff;
+  --agenda-no-asistio: #475569;
+  --agenda-no-asistio-fondo: #475569;
+  --agenda-no-asistio-texto: #ffffff;
+  --agenda-en-consulta: #f59e0b;
+  --agenda-en-consulta-fondo: #f59e0b;
+  --agenda-en-consulta-texto: #1c1917;
+  --agenda-sin-registrar: #a21caf;
+  --agenda-sin-registrar-fondo: #a21caf;
+  --agenda-sin-registrar-texto: #ffffff;
+  --agenda-disponible: #9db8c6;
+  --agenda-disponible-texto: #5c7686;
+  /* Tarjetas de la rejilla (ADR-110): tintes vivos pero claros, con texto
+     oscuro (contraste > 6:1) y el color pleno solo en el borde. El relleno
+     pleno de arriba queda para las pildoras de la vista en filas. */
+  --agenda-pendiente-tarjeta: #fca5a5;
+  --agenda-pendiente-tinta: #7f1d1d;
+  --agenda-confirmado-tarjeta: #86efac;
+  --agenda-confirmado-tinta: #14532d;
+  --agenda-atendido-tarjeta: #93c5fd;
+  --agenda-atendido-tinta: #1e3a8a;
+  --agenda-no-asistio-tarjeta: #cbd5e1;
+  --agenda-no-asistio-tinta: #1e293b;
+  /* Horario ocupado en la linea del dia de Nueva cita: no es un estado, y no
+     va en rojo para no confundirse con «se cruza». */
+  --agenda-ocupado: #64748b;
+  --agenda-ocupado-tarjeta: #e2e8f0;
+  --agenda-ocupado-tinta: #1e293b;
+  --agenda-en-consulta-tarjeta: #fcd34d;
+  --agenda-en-consulta-tinta: #78350f;
+  --agenda-sin-registrar-tarjeta: #f0abfc;
+  --agenda-sin-registrar-tinta: #701a75;
+  /* Velo blanco para lo que va encima de la tarjeta: pildora y Reprogramar. */
+  --agenda-velo: rgb(255 255 255 / 55%);
+  --agenda-velo-fuerte: rgb(255 255 255 / 80%);
+
+  /* Cuadricula de la rejilla: la linea de cada hora se marca mas que la
+     media hora, y las franjas alternas se distinguen entre si. */
+  --agenda-linea-hora: #b7ccd8;
+  --agenda-linea-media: #d8e6ee;
+  --agenda-franja-alterna: #e9f2f7;
+  --agenda-hora-texto: #3d5868;
+  /* Horas que ya pasaron hoy: una trama tenue por detras de las tarjetas,
+     que no les quita contraste. */
+  --agenda-pasado: rgb(40 38 79 / 5%);
+  --agenda-pasado-trama: rgb(40 38 79 / 5%);
+  --agenda-hora-pasada: #5b7280;
+  /* Ocupacion de cada especialista en la cabecera de su columna. */
+  --agenda-ocupacion-pista: #dde8ef;
+
+  /* Avatares: ocho tonos suaves con su tinta oscura (contraste AA). Cada
+     persona tiene el suyo, calculado de su nombre (lib/avatar.js). */
+  --avatar-1-fondo: #e4e3fb;
+  --avatar-1-tinta: #3e3a9e;
+  --avatar-2-fondo: #dbeefe;
+  --avatar-2-tinta: #1d5a8f;
+  --avatar-3-fondo: #d5f3ef;
+  --avatar-3-tinta: #11665c;
+  --avatar-4-fondo: #e0f4d9;
+  --avatar-4-tinta: #2f6421;
+  --avatar-5-fondo: #fdefd2;
+  --avatar-5-tinta: #8a5205;
+  --avatar-6-fondo: #fde2e4;
+  --avatar-6-tinta: #a12a3c;
+  --avatar-7-fondo: #f1e2fb;
+  --avatar-7-tinta: #7a2e9b;
+  --avatar-8-fondo: #e3e9f2;
+  --avatar-8-tinta: #34496a;
+
+  /* Navegacion oscura (ADR-092, ADR-107). Deriva del primario: no es un
+     color nuevo, es el mismo indigo llevado al fondo. */
+  --color-nav: #28264f;
+  --color-nav-activo: #5753c9;
+  --color-nav-texto: #c6c4ee;
+  --color-nav-texto-activo: #ffffff;
+  --color-nav-separador: rgb(255 255 255 / 10%);
+  --color-nav-superficie: rgb(255 255 255 / 6%);
+  /* Velo bajo un dialogo: el mismo indigo de la navegacion, translucido. */
+  --color-velo-dialogo: rgb(30 29 58 / 45%);
+
+  /* Tipografia */
+  --fuente-titulo: 'Lexend Variable', 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  --fuente-texto: 'Source Sans 3 Variable', 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.375rem;
+  --texto-2xl: 1.75rem;
+  --texto-3xl: 2.25rem;
+
+  /* Espacio: escala densa, propia de un panel de trabajo */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+
+  /* Forma y profundidad */
+  --radio-sm: 6px;
+  --radio-md: 12px;
+  --radio-lg: 18px;
+  --radio-pill: 999px;
+
+  --sombra-sm: 0 1px 2px rgb(30 29 58 / 6%);
+  --sombra-md: 0 10px 30px -14px rgb(30 29 58 / 28%);
+  --sombra-lg: 0 18px 40px -18px rgb(30 29 58 / 35%);
+  --sombra-primario: 0 8px 18px -10px rgb(66 62 170 / 65%);
+
+  /* Altura minima de cualquier elemento que se pulsa. No bajar de 44px:
+     recepcion y consultorio pueden trabajar con tactil. */
+  --alto-control: 44px;
+
+  --ancho-barra-lateral: 260px;
+  --alto-barra-superior: 60px;
+  --transicion: 160ms ease;
+  /* Para lo que se mueve (elevar, aparecer): un poco mas larga y con freno. */
+  --transicion-suave: 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* Tema oscuro (lib/tema.js lo pone en <html>). Solo redefine colores: los
+   nombres de token son los mismos y ninguna pantalla sabe en que tema esta.
+   Todos los pares texto/fondo se comprobaron en AA o mas. El primario se
+   aclara (y el texto sobre el pasa a oscuro) para leerse sobre superficies
+   oscuras; la navegacion, las bandas de marca y las tarjetas de la Agenda
+   no cambian, porque ya funcionan sobre fondo oscuro. */
+:root[data-tema='oscuro'] {
+  --color-fondo: #12111f;
+  --color-superficie: #1c1b30;
+  --color-superficie-suave: #25243d;
+  --color-borde: #302f4d;
+  --color-borde-fuerte: #45436b;
+
+  --color-texto: #ecebfa;
+  --color-texto-suave: #b9b7da;
+  --color-texto-tenue: #9391b8;
+
+  --color-primario: #a9a6f8;
+  --color-primario-fuerte: #c7c5ff;
+  --color-primario-suave: #2e2c5c;
+  --color-sobre-primario: #16152c;
+  --color-primario-suave-fuerte: #3b3874;
+  --color-primario-halo: rgb(169 166 248 / 26%);
+  --color-foco: #a9a6f8;
+
+  --color-exito: #4ade80;
+  --color-exito-suave: #12301f;
+  --color-sobre-exito: #052e16;
+  --color-exito-texto: #a7f3c0;
+  --color-aviso: #fbbf24;
+  --color-aviso-suave: #3a2b0c;
+  --color-error: #f87171;
+  --color-error-suave: #3d1618;
+  --color-sobre-error: #450a0a;
+  --color-error-fuerte: #fca5a5;
+  --color-error-texto: #fecaca;
+
+  --color-cancelado: #4a4968;
+  --color-cancelado-suave: #232238;
+  --color-cancelado-texto: #8f8daf;
+
+  --color-nuevo: #2dd4bf;
+  --color-nuevo-suave: #0f302c;
+  --color-nuevo-texto: #99f6e4;
+  --color-sobre-nuevo: #042f2e;
+
+  --agenda-linea-hora: #3a3958;
+  --agenda-linea-media: #2a2942;
+  --agenda-franja-alterna: #201f35;
+  --agenda-hora-texto: #a9a7cc;
+  --agenda-pasado: rgb(0 0 0 / 22%);
+  --agenda-pasado-trama: rgb(255 255 255 / 3%);
+  --agenda-hora-pasada: #7d7b9e;
+  --agenda-ocupacion-pista: #302f4d;
+
+  --avatar-1-fondo: #2f2c6b;
+  --avatar-1-tinta: #c9c6ff;
+  --avatar-2-fondo: #173452;
+  --avatar-2-tinta: #a9d4fb;
+  --avatar-3-fondo: #123f3a;
+  --avatar-3-tinta: #94e2d6;
+  --avatar-4-fondo: #1f3a17;
+  --avatar-4-tinta: #b4e3a0;
+  --avatar-5-fondo: #3f2c0b;
+  --avatar-5-tinta: #f6cf86;
+  --avatar-6-fondo: #451b22;
+  --avatar-6-tinta: #f9b2bc;
+  --avatar-7-fondo: #3a1f4d;
+  --avatar-7-tinta: #e2b6f7;
+  --avatar-8-fondo: #263040;
+  --avatar-8-tinta: #bfcbe0;
+
+  --color-nav: #1a1930;
+  --color-velo-dialogo: rgb(5 5 15 / 62%);
+
+  --sombra-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --sombra-md: 0 10px 30px -14px rgb(0 0 0 / 60%);
+  --sombra-lg: 0 18px 40px -18px rgb(0 0 0 / 70%);
+  --sombra-primario: 0 8px 18px -10px rgb(0 0 0 / 70%);
+
+  color-scheme: dark;
+}
+
+/* Al cambiar de tema, un instante sin transiciones: todo cambia a la vez. */
+.tema-cambiando,
+.tema-cambiando *,
+.tema-cambiando *::before,
+.tema-cambiando *::after {
+  transition: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  /* Un degradado apenas perceptible en la parte alta: el fondo deja de ser
+     una plancha plana sin competir con las tarjetas. */
+  background-image: linear-gradient(
+    180deg,
+    var(--color-superficie-suave) 0,
+    var(--color-fondo) 360px
+  );
+  background-repeat: no-repeat;
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+  border-radius: var(--radio-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

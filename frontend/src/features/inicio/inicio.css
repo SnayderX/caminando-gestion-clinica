@@ -1,0 +1,447 @@
+.inicio {
+  width: 100%;
+}
+
+/* Las cuatro cifras del turno (mockup "Inicio · panel del turno"), en una
+   sola fila. `.pagina` alinea sus hijos al inicio, así que sin el ancho
+   explícito la rejilla encogía a una columna. */
+.inicio__indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-4);
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .inicio__indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Columna principal del área: ocupa lo que el panel lateral deja. */
+.inicio__principal {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: var(--espacio-5);
+}
+
+.inicio__panel-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+/* Especialistas en consulta: la tarjeta es un listado, así que el título va
+   con el relleno de la tarjeta y la tabla llega hasta los bordes. */
+.inicio__especialistas {
+  padding: 0;
+}
+
+.inicio__panel-titulo--listado {
+  padding: var(--espacio-5) var(--espacio-5) var(--espacio-4);
+}
+
+.inicio__vacio--listado {
+  margin: 0 var(--espacio-5) var(--espacio-5);
+}
+
+.inicio__ver-agenda {
+  flex: none;
+  color: var(--color-primario);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inicio__ver-agenda:hover {
+  text-decoration: underline;
+}
+
+/* Próximas citas: hora, avatar, paciente y estado, en fila. */
+.inicio__proximas {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--espacio-4);
+}
+
+.inicio__cita {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.inicio__cita:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.inicio__cita-hora {
+  flex: none;
+  width: 52px;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.inicio__cita-persona {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.inicio__cita-nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.inicio__cita-meta {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Accesos rápidos: cada uno es un enlace con icono, texto y flecha. */
+.inicio__accesos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-4);
+}
+
+.inicio__acceso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.inicio__acceso:hover {
+  border-color: var(--color-borde-fuerte);
+}
+
+.inicio__acceso-texto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.inicio__acceso-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.inicio__acceso-detalle {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.inicio__vacio {
+  margin-top: var(--espacio-4);
+  padding: var(--espacio-3);
+  border: 1px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Especialista atendiendo ahora mismo (deducido de la hora, como en la Agenda). */
+.inicio__en-consulta {
+  font-weight: 600;
+  color: var(--color-aviso);
+}
+
+@media (max-width: 480px) {
+  .inicio__indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Celulares de menos de 375 px: hora, avatar, nombre y estado en una fila
+   dejaban el nombre en 40 px, una silaba por linea. El avatar (decorativo)
+   se oculta y el estado baja debajo del nombre. */
+@media (max-width: 374px) {
+  .inicio__cita {
+    flex-wrap: wrap;
+    row-gap: var(--espacio-1);
+  }
+
+  .inicio__cita > .avatar {
+    display: none;
+  }
+
+  .inicio__cita-persona {
+    flex-basis: calc(100% - 52px - var(--espacio-3));
+  }
+
+  .inicio__estado {
+    margin-left: calc(52px + var(--espacio-3));
+  }
+}
+
+/* Las proximas citas llevan el mismo color que la Agenda (ADR-110): el
+   conjunto se lee igual en Inicio que en la rejilla. */
+.inicio__estado--pendiente {
+  border: 1px solid var(--agenda-pendiente);
+  background-color: var(--agenda-pendiente-tarjeta);
+  color: var(--agenda-pendiente-tinta);
+}
+
+/* El nombre del especialista abre su columna en la Agenda. */
+.inicio__ir-columna {
+  color: inherit;
+  text-decoration: none;
+}
+
+.inicio__ir-columna:hover .tabla__nombre {
+  color: var(--color-primario);
+  text-decoration: underline;
+}
+
+/* Paciente nuevo (decision del 2026-12-08). */
+.inicio__nuevo {
+  margin-left: var(--espacio-2);
+  vertical-align: middle;
+}
+
+/* Bienvenida del turno: banda de color con el saludo, la frase del avance,
+   las acciones y el anillo. Las huellas cruzan el fondo sin tapar nada. */
+.bienvenida {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-6);
+  width: 100%;
+  padding: var(--espacio-6) var(--espacio-6);
+  border-radius: var(--radio-lg);
+  background: linear-gradient(
+    120deg,
+    var(--color-marca) 0%,
+    var(--color-marca-fuerte) 45%,
+    var(--color-nav) 100%
+  );
+  color: var(--color-sobre-marca);
+  box-shadow: var(--sombra-md);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bienvenida__huellas {
+  position: absolute;
+  right: 150px;
+  bottom: -18px;
+  z-index: -1;
+  width: 320px;
+  fill: var(--color-sobre-primario-huella);
+}
+
+.bienvenida__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.bienvenida__titulo {
+  font-size: var(--texto-3xl);
+  line-height: 1.15;
+  color: inherit;
+}
+
+.bienvenida__fecha {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  color: var(--color-sobre-primario-suave);
+}
+
+.bienvenida__frase {
+  max-width: 60ch;
+  color: var(--color-sobre-primario-suave);
+}
+
+.bienvenida__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+}
+
+/* Anillo de avance: el arco se llena al llegar. */
+.anillo {
+  position: relative;
+  flex: none;
+  width: 132px;
+  height: 132px;
+}
+
+.anillo__grafico {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.anillo__pista,
+.anillo__arco {
+  fill: none;
+  stroke-width: 9;
+}
+
+.anillo__pista {
+  stroke: var(--color-sobre-primario-trazo);
+}
+
+.anillo__arco {
+  stroke: var(--color-sobre-marca);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: anillo-llenar 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes anillo-llenar {
+  from {
+    stroke-dashoffset: 264;
+  }
+}
+
+.anillo__centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.anillo__cifra {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+}
+
+.anillo__detalle {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-sobre-primario-suave);
+}
+
+@media (max-width: 700px) {
+  .bienvenida {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--espacio-5);
+  }
+
+  .bienvenida__titulo {
+    font-size: var(--texto-2xl);
+  }
+}
+
+/* Citas de la semana: siete columnas con su cifra encima y el dia debajo. */
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--espacio-3);
+  height: 168px;
+  margin: var(--espacio-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semana__dia {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: var(--espacio-1);
+  min-height: 0;
+}
+
+.semana__cifra {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--color-texto-suave);
+}
+
+.semana__columna {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 44px;
+  min-height: 0;
+  border-radius: 10px;
+  background-color: var(--color-superficie-suave);
+}
+
+.semana__barra {
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--color-primario-suave);
+  transform-origin: bottom;
+  animation: semana-crecer 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.semana__dia:nth-child(2) .semana__barra {
+  animation-delay: 40ms;
+}
+.semana__dia:nth-child(3) .semana__barra {
+  animation-delay: 80ms;
+}
+.semana__dia:nth-child(4) .semana__barra {
+  animation-delay: 120ms;
+}
+.semana__dia:nth-child(5) .semana__barra {
+  animation-delay: 160ms;
+}
+.semana__dia:nth-child(6) .semana__barra {
+  animation-delay: 200ms;
+}
+.semana__dia:nth-child(7) .semana__barra {
+  animation-delay: 240ms;
+}
+
+@keyframes semana-crecer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.semana__dia--pasado .semana__barra {
+  background-color: var(--avatar-1-fondo);
+}
+
+.semana__dia--hoy .semana__barra {
+  background-color: var(--color-primario);
+}
+
+.semana__dia--hoy .semana__cifra,
+.semana__dia--hoy .semana__etiqueta {
+  color: var(--color-primario-fuerte);
+}
+
+.semana__etiqueta {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-texto-tenue);
+  white-space: nowrap;
+}
+
+/* Vacio dentro de un panel: sin el borde punteado de un listado entero. */
+.inicio__vacio-panel {
+  margin-top: var(--espacio-4);
+}
+
+/* El selector de sede hereda el blanco de la banda: vuelve a su tinta. */
+.bienvenida .selector {
+  border-color: transparent;
+  color: var(--color-texto);
+}

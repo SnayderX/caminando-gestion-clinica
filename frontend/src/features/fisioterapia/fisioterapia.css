@@ -1,0 +1,187 @@
+/* Fisioterapia (Fase 2, ADR-097): evaluacion inicial, plan de tratamiento,
+   sesiones y curva de dolor. Reutiliza las primitivas de ui.css y las clases
+   de formulario de historia.css; aqui solo va lo propio. */
+
+.fisioterapia__resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+}
+
+.fisioterapia__progreso {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-4);
+  font-family: var(--fuente-titulo);
+}
+
+.fisioterapia__progreso-cifra {
+  font-size: var(--texto-xl);
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.fisioterapia__progreso-texto {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Barra de avance: la cifra ya dice cuanto; la barra solo lo hace visible. */
+.fisioterapia__barra {
+  height: 6px;
+  margin-top: var(--espacio-2);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  overflow: hidden;
+}
+
+.fisioterapia__barra-relleno {
+  height: 100%;
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario);
+  width: 0;
+}
+
+/* El avance va en decenas para no escribir un estilo en linea (ADR-092). */
+.fisioterapia__barra-relleno[data-avance='10'] { width: 10%; }
+.fisioterapia__barra-relleno[data-avance='20'] { width: 20%; }
+.fisioterapia__barra-relleno[data-avance='30'] { width: 30%; }
+.fisioterapia__barra-relleno[data-avance='40'] { width: 40%; }
+.fisioterapia__barra-relleno[data-avance='50'] { width: 50%; }
+.fisioterapia__barra-relleno[data-avance='60'] { width: 60%; }
+.fisioterapia__barra-relleno[data-avance='70'] { width: 70%; }
+.fisioterapia__barra-relleno[data-avance='80'] { width: 80%; }
+.fisioterapia__barra-relleno[data-avance='90'] { width: 90%; }
+.fisioterapia__barra-relleno[data-avance='100'] { width: 100%; }
+
+.fisioterapia__bloques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-4);
+}
+
+.fisioterapia__subtitulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  margin-bottom: var(--espacio-2);
+}
+
+.fisioterapia__sesiones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  padding: 0;
+  list-style: none;
+}
+
+.fisioterapia__sesion {
+  display: flex;
+  gap: var(--espacio-3);
+  padding-left: var(--espacio-3);
+  border-left: 2px solid var(--color-primario-suave);
+}
+
+.fisioterapia__sesion-numero {
+  flex: none;
+  min-width: 2.5rem;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.fisioterapia__sesion-cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.fisioterapia__sesion-meta {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.fisioterapia__sesion-evolucion {
+  margin-top: var(--espacio-1);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  white-space: pre-wrap;
+}
+
+/* Curva de dolor: una serie, trazo de 2px, marcadores de 8px */
+.fisioterapia__curva {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.fisioterapia__curva-guia {
+  stroke: var(--color-borde);
+  stroke-width: 1;
+}
+
+.fisioterapia__curva-eje {
+  fill: var(--color-texto-tenue);
+  font-family: var(--fuente-texto);
+  font-size: 10px;
+}
+
+.fisioterapia__curva-linea {
+  fill: none;
+  stroke: var(--color-primario);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.fisioterapia__curva-punto {
+  fill: var(--color-primario);
+  stroke: var(--color-superficie);
+  stroke-width: 2;
+}
+
+.fisioterapia__curva-vacia {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Planes anteriores, plegados */
+.fisioterapia__anteriores {
+  margin-top: var(--espacio-5);
+  padding-top: var(--espacio-4);
+  border-top: 1px solid var(--color-borde);
+}
+
+.fisioterapia__anterior {
+  margin-top: var(--espacio-3);
+}
+
+.fisioterapia__anterior summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--alto-control);
+  cursor: pointer;
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.fisioterapia__anterior-cuerpo {
+  padding: var(--espacio-3) 0 0 var(--espacio-4);
+}
+
+.fisioterapia__cierre {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Bloque de sesion dentro del formulario de atencion (detalle de la cita) */
+.fisioterapia__sesion-formulario {
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+}

@@ -1,0 +1,96 @@
+/* Usuarios. Reutiliza las primitivas de ui.css: aqui solo va lo propio del
+   listado, el formulario y el detalle. */
+
+.usuarios {
+  width: 100%;
+}
+
+.usuarios__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.usuarios__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+}
+
+.usuarios__volver:hover {
+  color: var(--color-primario);
+}
+
+.usuarios__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+/* El listado usa las primitivas .listado y .tabla de ui.css. */
+
+/* Formulario */
+.usuarios__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.usuarios__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.usuarios__campo--ancho {
+  grid-column: 1 / -1;
+  padding: 0;
+  border: none;
+}
+
+.usuarios__casillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-2);
+}
+
+.usuarios__casilla {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+  cursor: pointer;
+}
+
+.usuarios__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+/* Detalle */
+.usuarios__detalle {
+  width: 100%;
+}
+
+/* Cuenta bloqueada por intentos fallidos (decision del 2026-12-12): el aviso
+   con su accion al lado, que en pantallas estrechas baja debajo del texto. */
+.usuarios__bloqueo {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}

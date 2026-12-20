@@ -1,0 +1,185 @@
+/* Ventas (Fase 2, modulo 6): listado por sede, formulario de nueva venta y
+   detalle con anulacion. Reutiliza las primitivas de ui.css; aqui solo va
+   lo propio. */
+
+.ventas {
+  width: 100%;
+}
+
+.ventas__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.ventas__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  margin-top: var(--espacio-4);
+}
+
+.ventas__herramientas .selector {
+  min-width: 220px;
+}
+
+.ventas__recuento {
+  margin-left: auto;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.ventas__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+.ventas__seccion {
+  margin-top: var(--espacio-5);
+}
+
+.ventas__importe {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Formulario de nueva venta */
+.ventas__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: 100%;
+  margin-top: var(--espacio-4);
+}
+
+.ventas__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.ventas__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.ventas__lineas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.ventas__linea {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto auto;
+  align-items: end;
+  gap: var(--espacio-3);
+}
+
+.ventas__linea-importe {
+  display: flex;
+  align-items: center;
+  min-width: 6rem;
+  height: var(--alto-control);
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.ventas__quitar {
+  display: grid;
+  place-items: center;
+  width: var(--alto-control);
+  height: var(--alto-control);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+.ventas__quitar:hover {
+  color: var(--color-error);
+}
+
+.ventas__quitar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ventas__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  padding-top: var(--espacio-3);
+  border-top: 1px solid var(--color-borde);
+}
+
+.ventas__total-cifra {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ventas__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+.ventas__paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Detalle */
+.ventas__detalle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espacio-5);
+  width: 100%;
+  margin-top: var(--espacio-5);
+}
+
+.ventas__detalle--completo {
+  grid-column: 1 / -1;
+}
+
+.ventas__anulacion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+}
+
+/* Dentro de la tarjeta de la cita (2026-12-16): sin margen de tarjeta propia. */
+.ventas__formulario--incrustado {
+  margin-top: 0;
+}
+
+/* Un fieldset mide por defecto lo que su contenido mas largo (min-content):
+   con nombres de producto largos se salia del panel de la cita. */
+.ventas__formulario fieldset {
+  min-width: 0;
+}
+
+.ventas__linea > .campo {
+  min-width: 0;
+}
+
+.ventas__formulario--incrustado .ventas__linea {
+  grid-template-columns: minmax(0, 1fr) 5.5rem auto auto;
+}

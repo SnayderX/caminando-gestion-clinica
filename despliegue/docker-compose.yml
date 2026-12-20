@@ -1,0 +1,76 @@
+# Produccion de Caminando: base de datos, backend y Caddy (frontend + HTTPS)
+# en un mismo servidor. Desarrollo sigue usando el docker-compose.yml de la
+# raiz, con su propia base: los dos entornos no comparten nada.
+#
+# Uso, desde esta carpeta y con el .env completo (ver .env.example):
+#   docker compose up -d --build
+#
+# Solo Caddy publica puertos (80 y 443). PostgreSQL y el backend no son
+# accesibles desde fuera del servidor.
+
+name: caminando-produccion
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: caminando
+      POSTGRES_USER: caminando
+      POSTGRES_PASSWORD: ${CAMINANDO_DB_PASSWORD:?defina CAMINANDO_DB_PASSWORD en .env}
+    volumes:
+      - base:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U caminando -d caminando"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    mem_limit: 1g
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CAMINANDO_DB_URL: jdbc:postgresql://postgres:5432/caminando
+      CAMINANDO_DB_USERNAME: caminando
+      CAMINANDO_DB_PASSWORD: ${CAMINANDO_DB_PASSWORD}
+      CAMINANDO_JWT_SECRET: ${CAMINANDO_JWT_SECRET:?defina CAMINANDO_JWT_SECRET en .env}
+      CAMINANDO_CLINICA_NOMBRE: ${CAMINANDO_CLINICA_NOMBRE:-Caminando S.A.C}
+      CAMINANDO_CLINICA_ZONA_HORARIA: America/Lima
+      CAMINANDO_CORS_ORIGENES: https://${CAMINANDO_DOMINIO:?defina CAMINANDO_DOMINIO en .env}
+      CAMINANDO_ADMIN_USUARIO: ${CAMINANDO_ADMIN_USUARIO:-}
+      CAMINANDO_ADMIN_CONTRASENA: ${CAMINANDO_ADMIN_CONTRASENA:-}
+      CAMINANDO_DOCUMENTOS_RAIZ: /var/lib/caminando/documentos
+      TZ: America/Lima
+    volumes:
+      - documentos:/var/lib/caminando/documentos
+    mem_limit: 1536m
+
+  web:
+    build: ../frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      CAMINANDO_DOMINIO: ${CAMINANDO_DOMINIO}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data
+      - caddy_config:/config
+    mem_limit: 256m
+
+volumes:
+  # Los datos de la clinica viven en estos volumenes, fuera de los
+  # contenedores: reconstruir o actualizar una imagen no los toca.
+  base:
+  documentos:
+  caddy_datos:
+  caddy_config:

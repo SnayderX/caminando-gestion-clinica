@@ -1,0 +1,82 @@
+/* Productos e inventario. Reutilizan las primitivas de ui.css (listado,
+   tabla, casillas): aqui solo va lo propio de la cabecera, el formulario y
+   los estados vacios, con el mismo patron que Procedimientos. */
+
+.productos {
+  width: 100%;
+}
+
+.productos__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.productos__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+}
+
+.productos__volver:hover {
+  color: var(--color-primario);
+}
+
+.productos__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+.productos__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.productos__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.productos__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.productos__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+/* Minimos por sede: una fila por sede con su existencia y el minimo editable */
+.productos__minimos {
+  margin-top: var(--espacio-5);
+}
+
+.productos__minimos .tabla input.campo__control {
+  max-width: 120px;
+}
+
+.productos__negativo {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* Acceso al historial y existencias del producto, ya filtrados. */
+.productos__inventario {
+  color: var(--color-primario-fuerte);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}

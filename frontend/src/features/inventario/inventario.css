@@ -1,0 +1,165 @@
+/* Inventario (Fase 2, ADR-102): existencias, movimientos y el selector de
+   insumos que comparten procedimiento y atencion. Reutiliza las primitivas
+   de ui.css; aqui solo va lo propio. */
+
+.inventario {
+  width: 100%;
+}
+
+.inventario__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.inventario__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+  margin-top: var(--espacio-4);
+}
+
+.inventario__herramientas .selector {
+  min-width: 220px;
+}
+
+.inventario__recuento {
+  margin-left: auto;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.inventario__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+.inventario__seccion {
+  margin-top: var(--espacio-5);
+}
+
+.inventario__negativo {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* Formularios de movimiento y traslado */
+.inventario__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: 100%;
+  margin-top: var(--espacio-4);
+}
+
+.inventario__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.inventario__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.inventario__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+.inventario__paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Selector de insumos (RB-28) */
+.insumos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.insumos__fila {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  align-items: end;
+  gap: var(--espacio-3);
+}
+
+.insumos__quitar {
+  display: grid;
+  place-items: center;
+  width: var(--alto-control);
+  height: var(--alto-control);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+.insumos__quitar:hover {
+  color: var(--color-error);
+}
+
+.insumos__quitar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.insumos__propuesta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+@media (max-width: 600px) {
+  .inventario__herramientas .selector {
+    width: 100%;
+  }
+
+  .inventario__recuento {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Titulo de una seccion con sus filtros a la derecha. */
+.inventario__cabecera-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.inventario__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+/* Lo que pide accion (bajo minimo, en negativo) se distingue en la fila entera, no solo en la pildora. */
+.inventario__fila--atencion {
+  background-color: var(--color-aviso-suave);
+}
+
+.inventario__fila--atencion:hover {
+  background-color: var(--color-aviso-suave);
+}

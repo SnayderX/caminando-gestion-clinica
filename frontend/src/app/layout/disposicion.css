@@ -1,0 +1,788 @@
+/* Disposicion de la aplicacion (ADR-107): barra de navegacion arriba, area
+   de trabajo a todo el ancho y, en pantallas estrechas, un cajon lateral con
+   el mapa completo de modulos. */
+
+.disposicion {
+  min-height: 100dvh;
+}
+
+.disposicion__salto {
+  position: absolute;
+  left: var(--espacio-3);
+  top: calc(-1 * var(--espacio-7));
+  z-index: 40;
+  padding: var(--espacio-2) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+  transition: top var(--transicion);
+}
+
+.disposicion__salto:focus {
+  top: var(--espacio-3);
+}
+
+/* ---------------------------------------------------------------------------
+   Barra superior
+   --------------------------------------------------------------------------- */
+
+.superior {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  min-height: var(--alto-barra-superior);
+  padding: 0 var(--espacio-4);
+  background-color: var(--color-nav);
+  color: var(--color-nav-texto);
+  box-shadow: var(--sombra-md);
+}
+
+.superior__menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--alto-control);
+  height: var(--alto-control);
+  border: 0;
+  border-radius: var(--radio-md);
+  background-color: var(--color-nav-superficie);
+  color: var(--color-nav-texto-activo);
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.superior__menu:hover {
+  background-color: var(--color-nav-activo);
+}
+
+.superior__marca {
+  flex: none;
+  color: #ffffff;
+}
+
+/* Los modulos, en fila. Si no caben (pantalla justa, muchos modulos, como
+   Administrador con todo el catalogo) la fila se desplaza en horizontal sin
+   mostrar barra: nunca se apilan. Sin ayuda, el ultimo modulo visible queda a
+   media palabra contra la persona, indistinguible de un modulo roto: las
+   flechas de superior__desplazar tapan ese borde con un boton solido y solo
+   existen mientras BarraSuperior detecta que queda algo oculto a ese lado,
+   asi que un modulo nunca se ve cortado sin mas. */
+.superior__nav-envoltorio {
+  display: none;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.superior__nav {
+  display: none;
+  flex: 1;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.superior__nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* El ancho lo pone BarraSuperior en linea: mide cuanto del modulo vecino
+   queda a medias en ese borde y tapa exactamente eso, ni mas ni menos. */
+.superior__desplazar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  border: 0;
+  background-color: var(--color-nav);
+  color: var(--color-nav-texto);
+  cursor: pointer;
+}
+
+.superior__desplazar:hover {
+  background-color: var(--color-nav-activo);
+  color: var(--color-nav-texto-activo);
+}
+
+.superior__desplazar--izquierda {
+  left: 0;
+}
+
+.superior__desplazar--derecha {
+  right: 0;
+}
+
+.superior__grupo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un separador fino entre grupos (Inicio | Atencion clinica | Administracion). */
+.superior__grupo + .superior__grupo {
+  margin-left: var(--espacio-2);
+  padding-left: var(--espacio-3);
+  border-left: 1px solid var(--color-nav-separador);
+}
+
+.superior__enlace {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-3);
+  border-radius: var(--radio-md);
+  color: var(--color-nav-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.superior__enlace:hover {
+  background-color: var(--color-nav-superficie);
+  color: var(--color-nav-texto-activo);
+}
+
+/* Sobre fondo oscuro, una pastilla llena lee mejor que un subrayado. */
+.superior__enlace.active {
+  background-color: var(--color-nav-activo);
+  color: var(--color-nav-texto-activo);
+  font-weight: 600;
+}
+
+/* La pastilla del activo es una sola (BarraSuperior la coloca) y se desliza
+   entre modulos al navegar. Mientras no esta colocada, cada enlace activo
+   pinta la suya, asi nunca falta. */
+.superior__nav {
+  position: relative;
+}
+
+.superior__enlace {
+  position: relative;
+  z-index: 1;
+}
+
+.superior__indicador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radio-md);
+  background-color: var(--color-nav-activo);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.superior__indicador--visible {
+  opacity: 1;
+}
+
+.superior__indicador--listo {
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity var(--transicion);
+}
+
+.superior__nav:has(.superior__indicador--visible) .superior__enlace.active {
+  background-color: transparent;
+}
+
+.superior__enlace:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Desplegables de la barra (MenuDesplegable). El boton es un superior__enlace
+   mas, con la flecha que avisa que abre algo. */
+.superior__boton-menu {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.superior__chevron {
+  transition: transform var(--transicion);
+}
+
+.superior__boton-menu[aria-expanded='true'] .superior__chevron {
+  transform: rotate(180deg);
+}
+
+/* Fijo y no absoluto: la fila de modulos tiene overflow y lo recortaria.
+   La posicion la pone MenuDesplegable en linea, tomada del boton. */
+.superior__panel {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  margin: 0;
+  padding: var(--espacio-2);
+  list-style: none;
+  border-radius: var(--radio-md);
+  background-color: var(--color-nav);
+  box-shadow: var(--sombra-lg);
+}
+
+/* Boton del buscador global: una pildora discreta con su atajo. */
+.superior__buscar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  flex: none;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0 var(--espacio-2) 0 var(--espacio-3);
+  border: 1px solid var(--color-nav-separador);
+  border-radius: 999px;
+  background-color: var(--color-nav-superficie);
+  color: var(--color-nav-texto);
+  font: inherit;
+  font-size: var(--texto-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.superior__buscar:hover {
+  background-color: var(--color-nav-separador);
+  color: var(--color-nav-texto-activo);
+}
+
+.superior__buscar:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.superior__buscar-tecla {
+  padding: 1px 7px;
+  border: 1px solid var(--color-nav-separador);
+  border-radius: var(--radio-sm);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+/* Hasta 1600 px la barra va justa de sitio: solo la lupa. */
+@media (max-width: 1600px) {
+  .superior__buscar-texto,
+  .superior__buscar-tecla {
+    display: none;
+  }
+
+  .superior__buscar {
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+.superior__buscar + .superior__persona {
+  margin-left: var(--espacio-3);
+}
+
+.superior__persona {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  flex: none;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.superior__avatar {
+  background-color: var(--color-nav-activo);
+  color: #ffffff;
+}
+
+.superior__identidad {
+  display: none;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.superior__usuario {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.superior__roles {
+  color: var(--color-nav-texto);
+  font-size: var(--texto-xs);
+  white-space: nowrap;
+}
+
+/* Salir y la propia cuenta son acciones secundarias: un icono, no un boton a
+   todo lo ancho. Comparten forma; la cuenta es un enlace y salir un boton. */
+.superior__cuenta,
+.superior__salir {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: none;
+  color: var(--color-nav-texto);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.superior__cuenta:hover,
+.superior__salir:hover {
+  background-color: rgb(255 255 255 / 10%);
+  color: #ffffff;
+}
+
+/* En un celular la barra no cabe entera: tema, contrasena y salir empujaban
+   la pagina mas alla del ancho de la pantalla (490 px en un iPhone de 375) y
+   el navegador la encogia entera. Los tres ya estan al pie del cajon lateral. */
+@media (max-width: 599px) {
+  .superior {
+    gap: var(--espacio-3);
+    padding: 0 var(--espacio-3);
+  }
+
+  .superior__persona .superior__cuenta,
+  .superior__persona .superior__salir {
+    display: none;
+  }
+}
+
+/* Celulares de 320 px (iPhone SE): la barra va justa por un pixel. */
+@media (max-width: 374px) {
+  .superior {
+    gap: var(--espacio-2);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Cajon lateral (pantallas estrechas)
+   --------------------------------------------------------------------------- */
+
+.barra {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  /* Con 260 px la etiqueta «en la historia» se salia del borde; el cajon va
+     encima del contenido, asi que puede ser algo mas ancho sin quitar nada. */
+  width: min(300px, 85vw);
+  background-color: var(--color-nav);
+  color: var(--color-nav-texto);
+  transform: translateX(-100%);
+  transition: transform var(--transicion);
+}
+
+.barra--abierta {
+  transform: none;
+  box-shadow: var(--sombra-md);
+}
+
+.barra__cabecera {
+  padding: var(--espacio-5) var(--espacio-4) var(--espacio-6);
+  color: #ffffff;
+}
+
+.barra__contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  padding: 0 var(--espacio-3) var(--espacio-5);
+  overflow-y: auto;
+}
+
+.barra__titulo-grupo {
+  margin: 0 0 var(--espacio-2) var(--espacio-4);
+  color: rgb(255 255 255 / 42%);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.barra__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.barra__enlace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-4);
+  border-radius: var(--radio-md);
+  color: var(--color-nav-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+/* Un nombre de dos lineas («Historia clinica») encogia su icono. */
+.barra__enlace > svg {
+  flex: none;
+}
+
+.barra__enlace:hover {
+  background-color: var(--color-nav-superficie);
+  color: var(--color-nav-texto-activo);
+}
+
+.barra__enlace.active {
+  background-color: var(--color-nav-activo);
+  color: var(--color-nav-texto-activo);
+  font-weight: 600;
+}
+
+.barra__enlace--inactivo {
+  color: rgb(255 255 255 / 38%);
+  cursor: not-allowed;
+}
+
+.barra__enlace--inactivo:hover {
+  background-color: transparent;
+  color: var(--color-texto-tenue);
+}
+
+.barra__pendiente {
+  flex: none;
+  margin-left: auto;
+  background-color: var(--color-nav-superficie);
+  color: rgb(255 255 255 / 50%);
+  font-size: 0.625rem;
+}
+
+/* Persona arriba y sus tres acciones debajo, a la derecha: en una sola fila
+   el nombre quedaba en ~40 px y se partia letra por letra. */
+.barra__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  margin: var(--espacio-4) var(--espacio-3);
+  padding: var(--espacio-3);
+  border-radius: var(--radio-md);
+  background-color: var(--color-nav-superficie);
+}
+
+.barra__avatar {
+  background-color: var(--color-nav-activo);
+  color: #ffffff;
+}
+
+.barra__identidad {
+  display: flex;
+  /* Toda la fila salvo el avatar: los tres botones bajan juntos. */
+  flex: 1 1 calc(100% - 30px - var(--espacio-3));
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.barra__usuario {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.barra__roles {
+  color: var(--color-nav-texto);
+  font-size: var(--texto-xs);
+  overflow-wrap: break-word;
+}
+
+.barra__cuenta,
+.barra__salir {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: none;
+  color: var(--color-nav-texto);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+/* El primero de los iconos (tema) empuja el grupo a la derecha del pie. */
+.barra__identidad + .barra__cuenta {
+  margin-left: auto;
+}
+
+.barra__cuenta:hover,
+.barra__salir:hover {
+  background-color: rgb(255 255 255 / 10%);
+  color: #ffffff;
+}
+
+.disposicion__velo {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  border: 0;
+  background-color: rgb(30 29 58 / 45%);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   Area de trabajo
+   --------------------------------------------------------------------------- */
+
+.disposicion__contenido {
+  padding: var(--espacio-5) var(--espacio-4) var(--espacio-7);
+}
+
+/* Escritorio: los modulos van en la barra; el cajon y su boton desaparecen. */
+@media (min-width: 960px) {
+  .superior__menu,
+  .barra,
+  .disposicion__velo {
+    display: none;
+  }
+
+  .superior__nav-envoltorio,
+  .superior__nav,
+  .superior__identidad {
+    display: flex;
+  }
+
+  .disposicion__contenido {
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: var(--espacio-6) var(--espacio-6) var(--espacio-7);
+  }
+}
+
+/* Entre 960 y 1500 px la fila de modulos va justa: el nombre y el rol se
+   quedan en el titulo del avatar y la barra cede ese sitio a los modulos. */
+@media (min-width: 960px) and (max-width: 1500px) {
+  .superior__identidad {
+    display: none;
+  }
+}
+
+/* Buscador global (PaletaComandos.jsx): un dialogo arriba y al centro, con
+   la lista de resultados agrupada. Va sobre todo, incluido el panel lateral. */
+.paleta-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh var(--espacio-4) var(--espacio-4);
+  background-color: var(--color-velo-dialogo);
+  animation: dialogo-velo 140ms ease-out both;
+}
+
+.paleta {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 640px);
+  max-height: 70vh;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+  overflow: hidden;
+  animation: dialogo-entrar var(--transicion-suave) both;
+}
+
+.paleta__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto-tenue);
+}
+
+.paleta__entrada {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: var(--texto-lg);
+}
+
+.paleta__entrada:focus {
+  outline: none;
+}
+
+.paleta__entrada::placeholder {
+  color: var(--color-texto-tenue);
+}
+
+.paleta__lista {
+  flex: 1;
+  margin: 0;
+  padding: var(--espacio-2);
+  overflow-y: auto;
+  list-style: none;
+}
+
+/* El nombre del grupo va sobre su primera opcion. */
+.paleta__opcion--primera::before {
+  content: attr(data-grupo);
+  position: absolute;
+  top: 6px;
+  left: var(--espacio-3);
+  font-family: var(--fuente-titulo);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.paleta__opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 48px;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.paleta__opcion--primera {
+  margin-top: 4px;
+  padding-top: 30px;
+}
+
+.paleta__opcion--primera:first-child {
+  margin-top: 0;
+}
+
+.paleta__opcion--activa {
+  background-color: var(--color-primario-suave);
+}
+
+.paleta__opcion--activa .paleta__titulo {
+  color: var(--color-primario-fuerte);
+}
+
+.paleta__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-suave);
+}
+
+.paleta__opcion--activa .paleta__icono {
+  background-color: var(--color-superficie);
+  color: var(--color-primario);
+}
+
+.paleta__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paleta__titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paleta__detalle {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paleta__grupo {
+  flex: none;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.paleta__estado {
+  padding: var(--espacio-3) var(--espacio-5);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.paleta__pie {
+  display: flex;
+  gap: var(--espacio-4);
+  padding: var(--espacio-2) var(--espacio-4);
+  border-top: 1px solid var(--color-borde);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.paleta__tecla {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-bottom-width: 2px;
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}

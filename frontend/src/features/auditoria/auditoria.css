@@ -1,0 +1,89 @@
+/* Auditoria. Reutiliza las primitivas de ui.css: aqui solo va lo propio de
+   los filtros y la tabla del registro. */
+
+.auditoria {
+  width: 100%;
+}
+
+.auditoria__vacio {
+  margin-top: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Filtros en una fila que se parte cuando hace falta; el boton va al final. */
+.auditoria__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3);
+  width: 100%;
+}
+
+.auditoria__filtros .campo {
+  flex: 1 1 160px;
+  min-width: 150px;
+}
+
+.auditoria__campo-id {
+  flex: 0 1 130px;
+}
+
+.auditoria__acciones-filtro {
+  display: flex;
+  gap: var(--espacio-2);
+  margin-left: auto;
+}
+
+.auditoria__listado {
+  width: 100%;
+}
+
+.auditoria__herramientas {
+  display: flex;
+  align-items: center;
+  padding: var(--espacio-3) var(--espacio-4) 0;
+}
+
+.auditoria__recuento {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.auditoria__listado .auditoria__vacio {
+  padding: 0 var(--espacio-4) var(--espacio-4);
+}
+
+/* La fecha y el usuario no se partan; el detalle si, porque es texto libre. */
+.auditoria__cuando,
+.auditoria__usuario {
+  white-space: nowrap;
+}
+
+.auditoria__usuario {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.auditoria__detalle {
+  min-width: 260px;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.auditoria__recurso {
+  color: var(--color-primario-fuerte);
+  font-weight: 600;
+}
+
+.auditoria__paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}

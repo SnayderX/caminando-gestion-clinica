@@ -1,0 +1,64 @@
+/* Procedimientos. Reutiliza las primitivas de ui.css (listado, tabla,
+   casillas): aqui solo va lo propio de la cabecera, el formulario y los
+   estados vacios, con el mismo patron que Especialistas. */
+
+.procedimientos {
+  width: 100%;
+}
+
+.procedimientos__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.procedimientos__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+}
+
+.procedimientos__volver:hover {
+  color: var(--color-primario);
+}
+
+.procedimientos__vacio {
+  width: 100%;
+  text-align: center;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+}
+
+.procedimientos__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.procedimientos__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.procedimientos__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.procedimientos__pie-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+.procedimientos__sin-insumos {
+  color: var(--color-texto-tenue);
+}

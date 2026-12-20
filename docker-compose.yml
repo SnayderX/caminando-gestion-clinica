@@ -1,0 +1,26 @@
+# Entorno de desarrollo local de Caminando.
+# Solo PostgreSQL: backend y frontend se ejecutan fuera de Docker.
+# Los valores sensibles se leen del archivo .env (ignorado por Git, RNF-08).
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: caminando-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: caminando
+      POSTGRES_USER: caminando
+      POSTGRES_PASSWORD: ${CAMINANDO_DB_PASSWORD:?defina CAMINANDO_DB_PASSWORD en .env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - caminando_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U caminando -d caminando"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  caminando_pgdata:

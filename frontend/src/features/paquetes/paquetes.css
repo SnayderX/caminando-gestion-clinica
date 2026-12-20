@@ -1,0 +1,139 @@
+/* Paquetes en cuotas (ADR-125). Reutiliza listado, tabla, campo y etiqueta de
+   ui.css; aqui solo la disposicion propia del catalogo y de la ficha. */
+
+.paquetes {
+  width: 100%;
+}
+
+.paquetes__cabecera,
+.paquetes__tarjeta-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  flex-wrap: wrap;
+}
+
+.paquetes__vacio {
+  width: 100%;
+  padding: var(--espacio-7) var(--espacio-5);
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+.paquetes__formulario,
+.paquetes__accion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.paquetes__formulario {
+  margin-bottom: var(--espacio-5);
+}
+
+.paquetes__accion {
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-fondo);
+}
+
+.paquetes__accion-titulo,
+.paquetes__nombre {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.paquetes__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--espacio-4);
+}
+
+.paquetes__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+/* En la tabla del catalogo, el nombre abre la edicion: es un boton con aspecto de enlace. */
+.paquetes__abrir {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.paquetes__del-paciente {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.paquetes__paquete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  padding-top: var(--espacio-4);
+  border-top: 1px solid var(--color-borde);
+}
+
+.paquetes__resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-5);
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.paquetes__vencimientos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--espacio-3);
+  padding: 0;
+  border: none;
+}
+
+.paquetes__sesiones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+}
+
+.paquetes__abandonar {
+  align-self: flex-start;
+}
+
+/* Procedimientos del paquete con sus sesiones (decision del 2026-12-10). */
+.paquetes__incluidos {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.paquetes__incluido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 8rem) 44px;
+  gap: var(--espacio-2);
+  align-items: center;
+}
+
+.paquetes__quitar {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}

@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Una ejecucion por rama: un push nuevo cancela el anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Java 21)
+    runs-on: ubuntu-latest
+    env:
+      # Marcadores para que resuelvan los placeholders de application.properties.
+      # La conexion real de las pruebas la aporta Testcontainers via
+      # @ServiceConnection, y el secreto JWT lo sobrescribe
+      # application-test.properties. Ninguno de estos valores es un secreto.
+      CAMINANDO_DB_URL: jdbc:postgresql://localhost:5432/ci
+      CAMINANDO_DB_USERNAME: ci
+      CAMINANDO_DB_PASSWORD: ci
+      CAMINANDO_JWT_SECRET: secreto-solo-para-integracion-continua-32b
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      - name: Compilar y probar
+        working-directory: backend
+        # verify incluye las pruebas de integracion con Testcontainers;
+        # el runner de GitHub ya trae Docker.
+        run: ./mvnw -B -ntp verify
+
+  frontend:
+    name: Frontend (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Pruebas
+        working-directory: frontend
+        run: npm test
+
+      - name: Build
+        working-directory: frontend
+        run: npm run build

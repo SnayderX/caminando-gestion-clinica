@@ -1,0 +1,1641 @@
+/* Primitivas de interfaz compartidas entre features (ADR-092). */
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-5);
+  border: 1px solid transparent;
+  border-radius: var(--radio-md);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  /* Un Link con clase .boton heredaba el subrayado de <a> y parecia roto. */
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    border-color var(--transicion),
+    box-shadow var(--transicion),
+    transform var(--transicion);
+}
+
+.boton:hover:not(:disabled) {
+  background-color: var(--color-primario-fuerte);
+  box-shadow: var(--sombra-primario);
+}
+
+.boton:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mientras guarda: un giro pequeño antes del «Guardando…» y el boton casi
+   con su color, para que se lea como trabajando y no como apagado. */
+.boton[aria-busy='true'] {
+  opacity: 0.85;
+  cursor: progress;
+}
+
+.boton[aria-busy='true']::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 700ms linear infinite;
+}
+
+/* Guardado sin salir de la pantalla: el boton lo confirma con un check. */
+.boton--hecho,
+.boton--hecho:hover:not(:disabled) {
+  background-color: var(--color-exito);
+}
+
+.boton--hecho svg {
+  animation: check-aparecer 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes check-aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.boton--secundario {
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde-fuerte);
+  color: var(--color-texto);
+}
+
+.boton--secundario:hover:not(:disabled) {
+  background-color: var(--color-superficie-suave);
+  border-color: var(--color-primario);
+  box-shadow: var(--sombra-sm);
+}
+
+/* Boton sobre una banda de color (la bienvenida de Inicio): blanco con
+   texto del primario, para que destaque sin competir con la banda. */
+.boton--claro {
+  background-color: var(--color-superficie);
+  border-color: transparent;
+  color: var(--color-primario-fuerte);
+}
+
+.boton--claro:hover:not(:disabled) {
+  background-color: var(--color-primario-suave);
+  box-shadow: var(--sombra-md);
+}
+
+/* Accion terciaria: el mismo teal, sin peso de boton principal. */
+.boton--fantasma {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.boton--fantasma:hover:not(:disabled) {
+  background-color: var(--color-primario-suave-fuerte);
+  box-shadow: none;
+}
+
+.boton--bloque {
+  width: 100%;
+}
+
+/* Accion que borra o deshace algo: el rojo de error, solo en dialogos y donde
+   el boton ya dice lo que hace. */
+.boton--peligro {
+  background-color: var(--color-error);
+  color: var(--color-sobre-error);
+}
+
+.boton--peligro:hover:not(:disabled) {
+  background-color: var(--color-error-fuerte);
+  box-shadow: none;
+}
+
+/* Dialogo de confirmacion (shared/useConfirmacion.jsx): velo, tarjeta centrada
+   que aparece con un leve aumento y las acciones abajo a la derecha. */
+.dialogo-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-4);
+  background-color: var(--color-velo-dialogo);
+  animation: dialogo-velo 160ms ease-out both;
+}
+
+.dialogo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--espacio-4);
+  row-gap: var(--espacio-2);
+  width: min(100%, 440px);
+  padding: var(--espacio-5);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+  animation: dialogo-entrar var(--transicion-suave) both;
+}
+
+.dialogo__icono {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.dialogo--peligro .dialogo__icono {
+  background-color: var(--color-error-suave);
+  color: var(--color-error);
+}
+
+.dialogo__titulo {
+  align-self: center;
+  font-size: var(--texto-lg);
+}
+
+.dialogo__mensaje {
+  color: var(--color-texto-suave);
+}
+
+/* Lo que explica un aviso (p. ej. las citas con las que se cruza un horario). */
+.dialogo__detalles {
+  grid-column: 2;
+  display: grid;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background-color: var(--color-fondo);
+  font-size: var(--texto-sm);
+  list-style: none;
+}
+
+.dialogo__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
+}
+
+/* Panel lateral (PanelLateral.jsx): entra desde la derecha sobre la pantalla
+   actual, con el mismo velo que el dialogo y por debajo de el, para que una
+   confirmacion pedida desde el panel quede encima. */
+.panel-lateral-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--color-velo-dialogo);
+  animation: dialogo-velo 160ms ease-out both;
+}
+
+.panel-lateral {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 760px);
+  height: 100%;
+  background-color: var(--color-fondo);
+  box-shadow: var(--sombra-lg);
+  animation: panel-lateral-entrar 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.panel-lateral__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-3) var(--espacio-3) var(--espacio-5);
+  border-bottom: 1px solid var(--color-borde);
+  background-color: var(--color-superficie);
+}
+
+.panel-lateral__titulo {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--texto-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-lateral__cerrar {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radio-md);
+  background: none;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.panel-lateral__cerrar:hover {
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto);
+}
+
+.panel-lateral__contenido {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--espacio-5);
+}
+
+/* La pagina dentro del panel no lleva su ancho ni su margen de pagina. */
+.panel-lateral__contenido > .pagina {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes panel-lateral-entrar {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dialogo-velo {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialogo-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* Campos de formulario */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.campo__etiqueta {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.campo__control {
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.campo__control:hover {
+  border-color: var(--color-primario);
+}
+
+.campo__control:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px var(--color-primario-suave);
+}
+
+.campo__control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.campo__ayuda {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.campo__error {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* Buscador: un campo con lupa, para la busqueda principal de una pantalla. */
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-4);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.buscador:focus-within {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px var(--color-primario-suave);
+}
+
+.buscador__icono {
+  flex: none;
+  color: var(--color-texto-tenue);
+}
+
+.buscador__control {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+}
+
+/* Selector: filtro compacto de una barra de herramientas. */
+.selector {
+  min-height: var(--alto-control);
+  padding: 0 var(--espacio-4);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.selector:hover {
+  border-color: var(--color-primario);
+}
+
+.selector:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px var(--color-primario-suave);
+}
+
+/* Avisos */
+.alerta {
+  display: flex;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radio-md);
+  background-color: var(--color-error-suave);
+  color: var(--color-texto);
+  font-size: var(--texto-sm);
+}
+
+.alerta__icono {
+  flex: none;
+  color: var(--color-error);
+}
+
+.alerta__titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+
+.alerta__detalles {
+  margin-top: var(--espacio-1);
+  padding-left: var(--espacio-4);
+  list-style: disc;
+  color: var(--color-texto-suave);
+}
+
+.alerta--aviso {
+  border-color: var(--color-aviso);
+  background-color: var(--color-aviso-suave);
+}
+
+.alerta--aviso .alerta__icono {
+  color: var(--color-aviso);
+}
+
+/* Confirmacion de que una operacion salio bien, con role="status": la alerta
+   es solo para lo que fallo. Lleva siempre su texto (el verde no basta). */
+.mensaje-exito {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-exito);
+  border-radius: var(--radio-md);
+  background-color: var(--color-exito-suave);
+  color: var(--color-exito-texto);
+  font-size: var(--texto-sm);
+}
+
+/*
+ * Etiquetas de estado.
+ *
+ * El color nunca identifica solo: la etiqueta lleva siempre su texto. Quien
+ * atiende puede ser daltonico y distinguir atendido de no asistio no puede
+ * depender de ver la diferencia entre el verde y el rojo.
+ */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding: 3px var(--espacio-3);
+  border-radius: var(--radio-pill);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.etiqueta--primaria {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.etiqueta--exito {
+  background-color: var(--color-exito-suave);
+  color: var(--color-exito);
+}
+
+.etiqueta--aviso {
+  background-color: var(--color-aviso-suave);
+  color: var(--color-aviso);
+}
+
+.etiqueta--error {
+  background-color: var(--color-error-suave);
+  color: var(--color-error);
+}
+
+/* Paciente nuevo (decision del 2026-12-08): solida y con icono, para que
+   destaque sobre las de estado, que son suaves. La lleva EtiquetaNuevo.jsx. */
+.etiqueta--nuevo {
+  background-color: var(--color-nuevo);
+  color: var(--color-sobre-nuevo);
+  box-shadow: 0 0 0 1px var(--color-sobre-nuevo);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Avatar: iniciales de la persona. No hay fotos en el sistema. */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.avatar--sm {
+  width: 30px;
+  height: 30px;
+  font-size: var(--texto-xs);
+}
+
+.avatar--lg {
+  width: 62px;
+  height: 62px;
+  font-size: var(--texto-xl);
+}
+
+/* Tono propio de cada persona (lib/avatar.js). */
+.avatar--tono-1 {
+  background-color: var(--avatar-1-fondo);
+  color: var(--avatar-1-tinta);
+}
+
+.avatar--tono-2 {
+  background-color: var(--avatar-2-fondo);
+  color: var(--avatar-2-tinta);
+}
+
+.avatar--tono-3 {
+  background-color: var(--avatar-3-fondo);
+  color: var(--avatar-3-tinta);
+}
+
+.avatar--tono-4 {
+  background-color: var(--avatar-4-fondo);
+  color: var(--avatar-4-tinta);
+}
+
+.avatar--tono-5 {
+  background-color: var(--avatar-5-fondo);
+  color: var(--avatar-5-tinta);
+}
+
+.avatar--tono-6 {
+  background-color: var(--avatar-6-fondo);
+  color: var(--avatar-6-tinta);
+}
+
+.avatar--tono-7 {
+  background-color: var(--avatar-7-fondo);
+  color: var(--avatar-7-tinta);
+}
+
+.avatar--tono-8 {
+  background-color: var(--avatar-8-fondo);
+  color: var(--avatar-8-tinta);
+}
+
+/* Tarjetas */
+.tarjeta {
+  padding: var(--espacio-5);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+}
+
+.tarjeta__titulo {
+  font-size: var(--texto-lg);
+}
+
+.tarjeta__descripcion {
+  margin-top: var(--espacio-1);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Indicador: una cifra del turno con su etiqueta. */
+.indicador {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+}
+
+/* La cifra cede ancho y el icono no: en una tarjeta angosta el icono se
+   salia por la derecha. */
+.indicador > :first-child {
+  min-width: 0;
+}
+
+.indicador > :last-child:not(:first-child) {
+  flex: none;
+}
+
+/* Las cifras entran una tras otra al llegar y se levantan un poco al pasar. */
+.indicador {
+  animation: indicador-aparecer 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    transform var(--transicion-suave),
+    box-shadow var(--transicion-suave);
+}
+
+.indicador:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.indicador:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.indicador:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.indicador:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+@keyframes indicador-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.indicador__cifra {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.indicador__etiqueta {
+  margin-top: var(--espacio-1);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.indicador__detalle {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.indicador__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-suave);
+}
+
+.indicador__icono--primario {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.indicador__icono--aviso {
+  background-color: var(--color-aviso-suave);
+  color: var(--color-aviso);
+}
+
+.indicador__icono--exito {
+  background-color: var(--color-exito-suave);
+  color: var(--color-exito);
+}
+
+.indicador__icono--error {
+  background-color: var(--color-error-suave);
+  color: var(--color-error);
+}
+
+/* Contenido principal + panel lateral fijo: la Agenda, Nueva cita y la ficha
+   del paciente. En pantallas angostas el panel baja debajo del contenido. */
+.area {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-5);
+  width: 100%;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: 300px;
+  flex: none;
+}
+
+@media (max-width: 1200px) {
+  /* En columna, con align-items: flex-start cada hijo media lo que su
+     contenido: una fila de citas larga ensanchaba el Inicio mas alla de la
+     pantalla del celular. */
+  .area {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .area > * {
+    min-width: 0;
+  }
+
+  .panel {
+    width: 100%;
+  }
+}
+
+/* Lista clave/valor en fila, alineada a los extremos: el panel Siguiente y
+   El día de la Agenda, el Resumen de Nueva cita, y la ficha del paciente. */
+.lista-datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0;
+  font-size: var(--texto-sm);
+}
+
+.lista-datos > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.lista-datos dt {
+  color: var(--color-texto-suave);
+}
+
+.lista-datos dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Pestanas dentro de una pantalla */
+/* Si no caben (celular) se desplazan en horizontal, como la fila de modulos:
+   antes empujaban la pagina mas alla del ancho de la pantalla. El borde va
+   como sombra interior para que el subrayado, que tapa ese borde, no quede
+   recortado por el desplazamiento. */
+.pestanas {
+  display: flex;
+  gap: var(--espacio-6);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -1px 0 var(--color-borde);
+}
+
+.pestanas::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .pestanas {
+    gap: var(--espacio-4);
+  }
+}
+
+.pestana {
+  position: relative;
+  flex: none;
+  white-space: nowrap;
+  padding: var(--espacio-3) var(--espacio-1);
+  border: 0;
+  background: none;
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  color: var(--color-texto);
+}
+
+/* El subrayado crece desde el centro al elegir la pestana. */
+.pestana::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-primario);
+  content: '';
+  transform: scaleX(0);
+  transition: transform var(--transicion-suave);
+}
+
+.pestana:hover::after {
+  transform: scaleX(0.4);
+  opacity: 0.4;
+}
+
+.pestana.active,
+.pestana[aria-selected='true'] {
+  color: var(--color-primario-fuerte);
+  font-weight: 600;
+}
+
+.pestana.active::after,
+.pestana[aria-selected='true']::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Estado vacio (shared/EstadoVacio.jsx): icono en un circulo suave, el
+   titulo y, debajo, que hacer. Centrado y con aire. */
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+  width: 100%;
+  padding: var(--espacio-7) var(--espacio-5);
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+.vacio__icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--espacio-2);
+  border-radius: var(--radio-pill);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  animation: vacio-aparecer var(--transicion-suave) both;
+}
+
+.vacio__titulo {
+  max-width: 42rem;
+  color: var(--color-texto);
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.vacio__detalle {
+  max-width: 36rem;
+  font-size: var(--texto-sm);
+  text-wrap: pretty;
+}
+
+@keyframes vacio-aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Esqueleto de carga (shared/EsqueletoListado.jsx): la forma de las filas,
+   con un brillo que la recorre. */
+.esqueleto {
+  padding: var(--espacio-2) 0;
+}
+
+.esqueleto__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.esqueleto__fila:last-child {
+  border-bottom: 0;
+}
+
+.esqueleto__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.esqueleto__bloque {
+  display: block;
+  border-radius: var(--radio-sm);
+  background: linear-gradient(
+      90deg,
+      var(--color-superficie-suave) 0%,
+      var(--color-borde) 45%,
+      var(--color-superficie-suave) 90%
+    )
+    0 0 / 300% 100%;
+  animation: esqueleto-brillo 1.4s ease-in-out infinite;
+}
+
+.esqueleto__bloque--avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-pill);
+}
+
+.esqueleto__bloque--linea {
+  height: 12px;
+}
+
+.esqueleto__bloque--detalle {
+  width: 30%;
+  height: 10px;
+}
+
+.esqueleto__bloque--dato {
+  flex: none;
+  width: 12%;
+  height: 12px;
+}
+
+.esqueleto__ancho-0 {
+  width: 62%;
+}
+
+.esqueleto__ancho-1 {
+  width: 48%;
+}
+
+.esqueleto__ancho-2 {
+  width: 70%;
+}
+
+.esqueleto__ancho-3 {
+  width: 55%;
+}
+
+.esqueleto__ancho-4 {
+  width: 66%;
+}
+
+.esqueleto__ancho-5 {
+  width: 44%;
+}
+
+.esqueleto__ancho-6 {
+  width: 58%;
+}
+
+.esqueleto__ancho-7 {
+  width: 51%;
+}
+
+@keyframes esqueleto-brillo {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .esqueleto__bloque--dato {
+    display: none;
+  }
+}
+
+/* Avisos flotantes de «hecho» (shared/ProveedorAvisos.jsx): abajo a la
+   derecha, entran deslizando y se van solos. */
+.avisos {
+  position: fixed;
+  right: var(--espacio-5);
+  bottom: var(--espacio-5);
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--espacio-2);
+  pointer-events: none;
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  max-width: min(420px, calc(100vw - 2 * var(--espacio-5)));
+  padding: var(--espacio-1) var(--espacio-1) var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-md);
+  background-color: var(--color-nav);
+  box-shadow: var(--sombra-lg);
+  color: var(--color-nav-texto-activo);
+  font-size: var(--texto-sm);
+  pointer-events: auto;
+  animation: aviso-entrar var(--transicion-suave) both;
+}
+
+.aviso__icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-exito);
+  color: var(--color-sobre-exito);
+}
+
+.aviso__texto {
+  flex: 1;
+}
+
+.aviso__cerrar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--alto-control);
+  height: var(--alto-control);
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: none;
+  color: var(--color-nav-texto);
+  cursor: pointer;
+}
+
+.aviso__cerrar:hover {
+  background-color: var(--color-nav-superficie);
+  color: var(--color-nav-texto-activo);
+}
+
+@keyframes aviso-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .avisos {
+    right: var(--espacio-3);
+    bottom: var(--espacio-3);
+    left: var(--espacio-3);
+    align-items: stretch;
+  }
+
+  .aviso {
+    max-width: none;
+  }
+}
+
+/* Utilidad de accesibilidad */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Indicador de carga */
+.cargando {
+  display: grid;
+  place-items: center;
+  gap: var(--espacio-3);
+  min-height: 100dvh;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.cargando__pulso {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-primario-suave);
+  border-top-color: var(--color-primario);
+  border-radius: 50%;
+  animation: girar 900ms linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Encabezado comun de las paginas */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-6);
+  /* Ocupa todo el area de trabajo: un tope de 1180px dejaba franjas vacias a
+     ambos lados de la rejilla en pantallas anchas. El limite alto solo evita
+     lineas de lectura absurdas en monitores 4K. */
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+}
+
+/* Cada bloque de la pagina aparece con un ligero ascenso, escalonado. Es
+   corto y respeta prefers-reduced-motion (index.css). */
+.pagina > * {
+  max-width: 100%;
+  animation: pagina-aparecer var(--transicion-suave) both;
+}
+
+.pagina > :nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.pagina > :nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.pagina > :nth-child(n + 4) {
+  animation-delay: 120ms;
+}
+
+@keyframes pagina-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pagina__encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+}
+
+.pagina__titulo {
+  font-size: var(--texto-2xl);
+  overflow-wrap: anywhere;
+}
+
+.pagina__subtitulo {
+  color: var(--color-texto-suave);
+}
+
+/* Acciones a la derecha del encabezado */
+.pagina__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  flex-wrap: wrap;
+}
+
+/* Listado en tabla: la tarjeta que lo contiene, el envoltorio que permite
+   desplazarlo en pantallas estrechas y la tabla en si. Lo usan Pacientes,
+   Usuarios y Especialistas; antes cada uno repetia estas reglas. */
+.listado {
+  width: 100%;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-sm);
+  overflow: hidden;
+}
+
+.listado__desplazable {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--espacio-3) var(--espacio-5);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla thead th {
+  background-color: var(--color-superficie-suave);
+  color: var(--color-texto-tenue);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabla tbody tr {
+  border-top: 1px solid var(--color-borde);
+  transition: background-color var(--transicion);
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--color-superficie-suave);
+}
+
+.tabla tbody th {
+  font-weight: 400;
+}
+
+/* La persona es lo que se pulsa: el nombre, no su codigo. */
+.tabla__persona {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nombre con un dato secundario debajo (identificador de acceso, especialidad). */
+.tabla__textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+/* break-word y no anywhere: dentro de una tabla, anywhere deja que el
+   navegador encoja la columna a una letra (el nombre salia letra por letra en
+   el celular) en lugar de desplazar la tabla dentro de su tarjeta. */
+.tabla__detalle {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+  overflow-wrap: break-word;
+}
+
+/* Barra de herramientas de un listado: buscador, filtros y recuento. */
+.listado-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+}
+
+.listado-herramientas .buscador {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.listado-herramientas__recuento {
+  margin-left: auto;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.tabla__nombre {
+  min-width: 9rem;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.tabla__persona:hover .tabla__nombre {
+  color: var(--color-primario);
+}
+
+/* Varias etiquetas en una celda (roles, sedes) */
+.tabla__insignia {
+  margin: 2px var(--espacio-1) 2px 0;
+}
+
+/* Celda final con la flecha de "abrir" */
+.tabla__ir {
+  width: var(--alto-control);
+  color: var(--color-texto-tenue);
+  text-align: right;
+}
+
+.tabla tbody tr:hover .tabla__ir {
+  color: var(--color-primario);
+}
+
+/* Seleccion multiple con casillas (roles, sedes, listas fijas de la historia).
+   Usuarios y Especialistas tenian su copia; la historia clinica usa esta. */
+.casillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-2);
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--transicion),
+    background-color var(--transicion);
+}
+
+.casilla:hover {
+  border-color: var(--color-primario);
+  background-color: var(--color-superficie-suave);
+}
+
+/* ---------------------------------------------------------------------------
+   Pantallas estrechas. Los puntos de quiebre son tres: 1200 (el panel lateral
+   baja), 960 (la barra lateral se pliega, en disposicion.css) y 600 (movil:
+   todo a una columna y las acciones a lo ancho).
+   --------------------------------------------------------------------------- */
+
+/* Tableta: cuando el panel baja bajo una rejilla, va delante y en fila, para
+   que "Siguiente" y "El dia" se lean sin bajar hasta el final de la agenda. */
+@media (max-width: 1200px) {
+  .area:has(> .rejilla-caja) > .panel {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .area:has(> .rejilla-caja) > .panel > * {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagina {
+    gap: var(--espacio-5);
+  }
+
+  .pagina__titulo {
+    font-size: var(--texto-xl);
+  }
+
+  .pagina__acciones {
+    width: 100%;
+  }
+
+  .pagina__acciones > * {
+    flex: 1 1 auto;
+  }
+
+  .tarjeta,
+  .indicador {
+    padding: var(--espacio-4);
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: var(--espacio-3) var(--espacio-4);
+  }
+}
+
+/* Metodo de pago en fichas (ventas/SelectorMetodoPago.jsx). Son radios
+   escondidos a la vista; la ficha elegida se rellena de primario. */
+.metodos-pago {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.metodos-pago__fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: var(--espacio-2);
+}
+
+.metodos-pago__ficha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-1);
+  min-height: 72px;
+  padding: var(--espacio-2);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    border-color var(--transicion),
+    color var(--transicion),
+    transform var(--transicion);
+}
+
+.metodos-pago__ficha:hover {
+  border-color: var(--color-primario);
+  color: var(--color-texto);
+  transform: translateY(-1px);
+}
+
+.metodos-pago__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.metodos-pago__ficha:has(.metodos-pago__radio:checked) {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+  box-shadow: inset 0 0 0 1px var(--color-primario);
+}
+
+.metodos-pago__ficha:has(.metodos-pago__radio:focus-visible) {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.metodos-pago__ficha:has(.metodos-pago__radio:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.metodos-pago__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.metodos-pago[aria-invalid='true'] .metodos-pago__ficha {
+  border-color: var(--color-error);
+}
+
+/* El metodo en listados y detalles: icono y nombre en linea. */
+.metodo-pago {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  white-space: nowrap;
+}
+
+.metodo-pago svg {
+  flex: none;
+  color: var(--color-texto-tenue);
+}
+
+/* Documento (decision del 2026-12-10): el tipo y el numero en una fila. */
+.campo-documento {
+  display: grid;
+  /* El tipo, solo lo que ocupa «Carnet ext.»; el numero, el resto (pedido
+     del 2026-12-14: el selector salia mas ancho que la caja del numero). */
+  grid-template-columns: max-content minmax(8rem, 1fr);
+  gap: var(--espacio-2);
+}
+
+.campo-documento__numero {
+  text-transform: uppercase;
+}
+
+/* Pago dividido entre metodos (decision del 2026-12-10): una fila por metodo
+   con su monto, y debajo cuanto falta para el total. */
+.metodo-pago__partes {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.pago-partes {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pago-partes__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 9rem) 44px;
+  gap: var(--espacio-2);
+  align-items: center;
+}
+
+.pago-partes__quitar {
+  min-width: 44px;
+  padding: 0;
+}
+
+.pago-partes__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.pago-partes__estado {
+  margin: 0;
+  color: var(--color-aviso);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.pago-partes__estado--cuadra {
+  color: var(--color-exito-texto);
+}
+
+/* Copiar y WhatsApp (shared/AtajosContacto.jsx): pequeños junto al dato, pero
+   con 44 px de area. Ficha del paciente y citas. */
+.atajo {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-inline: -2px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.atajo::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.atajo:hover {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-fuerte);
+}
+
+.atajo:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 1px;
+}
+
+/* Selector que se filtra escribiendo (shared/SelectorConBusqueda.jsx,
+   pedido del 2026-12-14): campo con su lista desplegada debajo. */
+.selector-busqueda {
+  position: relative;
+  width: 100%;
+}
+
+.selector-busqueda__entrada {
+  width: 100%;
+}
+
+.selector-busqueda__lista {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 18rem;
+  margin: 0;
+  padding: var(--espacio-1);
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-lg);
+}
+
+.selector-busqueda__opcion {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  min-height: 40px;
+  align-items: center;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.selector-busqueda__opcion--activa {
+  background-color: var(--color-primario-suave);
+}
+
+.selector-busqueda__opcion[aria-selected='true'] {
+  font-weight: 700;
+}
+
+.selector-busqueda__opcion--vacia {
+  color: var(--color-texto-suave);
+}
+
+.selector-busqueda__opcion > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.selector-busqueda__detalle {
+  flex: none;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.selector-busqueda__sin-resultados {
+  padding: var(--espacio-2) var(--espacio-3);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}

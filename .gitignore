@@ -1,0 +1,40 @@
+# Backend (Java / Maven)
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+!backend/**/src/main/**/target/
+!backend/**/src/test/**/target/
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# Entorno / secretos
+.env
+.env.*
+!.env.example
+
+# Documentos clínicos subidos en desarrollo. Nunca se versionan (RNF-08).
+backend/var/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Capturas de pantalla de la app para diseño. Se regeneran; no se versionan.
+capturas/generadas/
+
+# Volcados de la base de datos de desarrollo (contienen datos de prueba y hashes). No se versionan.
+backup-caminando-*.sql
